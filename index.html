@@ -351,6 +351,50 @@ p.lede:last-child{ margin-bottom:0; }
 .retreats{ padding: 110px 0; background: var(--ink); }
 .retreats h2{ color: var(--gold); }
 .retreats .section-intro{ margin-bottom: 56px; }
+.retreats .early-bird-note{
+  margin-top: 12px;
+  color: rgba(255,255,255,.68);
+  font-size: .9rem;
+  letter-spacing: .015em;
+}
+.retreat-card .card-type{
+  display:block;
+  font-family: var(--font-label);
+  font-size:.78rem;
+  font-weight:700;
+  letter-spacing:.16em;
+  color:var(--gold);
+  text-transform:uppercase;
+  margin-bottom:14px;
+}
+.retreat-card h3{
+  color:var(--white);
+  font-size:clamp(1.25rem, 1.8vw, 1.55rem);
+  margin-bottom:14px;
+}
+.retreat-card p{
+  color:rgba(255,255,255,.76);
+  font-size:.96rem;
+  margin-bottom:24px;
+}
+.retreat-card .card-dates{
+  color:var(--gold-light);
+  font-family:var(--font-label);
+  font-size:1rem;
+  line-height:1.7;
+  letter-spacing:.025em;
+  margin-bottom:24px;
+}
+.retreat-card .card-dates span{ display:block; }
+.retreat-card .card-footer{
+  margin-top:auto;
+  display:flex;
+  align-items:center;
+  justify-content:flex-start;
+  gap:16px;
+  padding-top:20px;
+  border-top:1px solid var(--charcoal-2);
+}
 
 .retreat-grid{
   display:grid;
@@ -837,42 +881,54 @@ p.lede:last-child{ margin-bottom:0; }
   <div class="container">
     <div class="section-intro reveal">
       <h2 class="section-heading">Upcoming Retreats</h2>
+      <p class="early-bird-note">Early Bird prices available until 31 December 2026.</p>
     </div>
 
    <div class="retreat-grid">
 
-  <!-- SEPTEMBER RETREAT — LEFT -->
-  <article class="retreat-card reveal">
-    <div class="card-media">
-      <img src="images/Home-Section%202%20September%20Card.webp" alt="Students training together during the September Retreat">
-    </div>
-    <div class="card-body">
-      <h3>September Retreat</h3>
-      <p>Extended immersion retreat with deeper training and community.</p>
-      <div class="card-footer">
-        <span class="price-tag">9–23 September • From €1000</span>
-        <a href="retreats.html" class="btn-ghost on-dark">Learn More</a>
-      </div>
-    </div>
-  </article>
+  <!-- ONE-WEEK RETREATS -->
+   <article class="retreat-card reveal">
+     <div class="card-media">
+       <img src="images/LNE_7075.webp"
+            alt="Students and instructor sharing traditional Kung Fu practice in Corfu"
+            loading="lazy" decoding="async">
+     </div>
+     <div class="card-body">
+       <span class="card-type">One-week retreats</span>
+       <h3>Traditional Shaolin Kung Fu &amp; Chi Kung</h3>
+       <p>Find your balance through movement, stillness and the shared experience of traditional Kung Fu.</p>
+       <div class="card-dates">
+         <span>22–29 May · 23–30 June</span>
+         <span>24–31 July · 11–18 September 2027</span>
+       </div>
+       <div class="card-footer">
+         <a href="retreats.html" class="btn-ghost on-dark">Explore Retreats</a>
+       </div>
+     </div>
+   </article>
 
-  <!-- BALI RETREAT — RIGHT / FEATURED -->
-  <article class="retreat-card featured reveal">
-    <span class="card-flag is-floating">Featured</span>
-    <div class="card-media">
-      <img src="images/BALI-CARD-IMAGE.webp" alt="Traditional Kung Fu and Chi Kung retreat in Bali">
-    </div>
-    <div class="card-body">
-      <h3>Shaolin Arts Retreat</h3>
-      <p>Traditional Kung Fu & Chi Kung retreat in Ubud, Bali.</p>
-      <div class="card-footer">
-        <span class="price-tag">21–27 February 2027 • From USD 1,250</span>
-        <a href="bali-retreat.html" class="btn-ghost on-dark">Learn More</a>
-      </div>
-    </div>
-  </article>
+   <!-- TWO-WEEK IMMERSION -->
+   <article class="retreat-card reveal">
+     <div class="card-media">
+       <img src="images/LNE_8118.webp"
+            alt="Students practising traditional Kung Fu together during an immersive retreat in Corfu"
+            loading="lazy" decoding="async">
+     </div>
+     <div class="card-body">
+       <span class="card-type">Two-week immersion</span>
+       <h3>Traditional Shaolin Kung Fu &amp; Chi Kung</h3>
+       <p>More time to deepen your practice, build meaningful connections and immerse yourself in the Nam Yang tradition.</p>
+       <div class="card-dates">
+         <span>23 June – 7 July 2027</span>
+         <span>24 July – 7 August 2027</span>
+         <span>11–25 September 2027</span>
+       </div>
+       <div class="card-footer">
+         <a href="retreats.html" class="btn-ghost on-dark">Explore Retreats</a>
+       </div>
+     </div>
+   </article>
  </div>
-  </div>
 </section>
 
 <!-- =========================================================
