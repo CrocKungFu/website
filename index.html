@@ -361,35 +361,25 @@ p.lede:last-child{ margin-bottom:0; }
   display:block;
   text-align:center;
   font-family: var(--font-label);
-  font-size: .95rem;
+  font-size:.88rem;
   font-weight:700;
-  letter-spacing:.17em;
+  letter-spacing:.16em;
   color:var(--gold);
   text-transform:uppercase;
-  margin-bottom:18px;
-}
-.retreat-card h3{
-  color:var(--white);
-  font-size:clamp(1.35rem, 1.9vw, 1.65rem);
-  margin-bottom:16px;
-}
-.retreat-card p{
-  color:rgba(255,255,255,.76);
-  font-size:.96rem;
-  margin-bottom:24px;
+  margin-bottom:14px;
 }
 .retreat-card .card-dates{
   display:grid;
   grid-template-columns:repeat(4, minmax(0, 1fr));
   align-items:start;
-  gap:8px;
+  gap:6px;
   color:var(--gold-light);
   font-family:var(--font-label);
-  font-size:.86rem;
+  font-size:.78rem;
   line-height:1.45;
-  letter-spacing:.015em;
+  letter-spacing:0;
   text-align:center;
-  margin: 4px 0 26px;
+  margin: 4px 0 24px;
 }
 .retreat-card.immersion .card-dates{
   grid-template-columns:repeat(3, minmax(0, 1fr));
@@ -397,6 +387,13 @@ p.lede:last-child{ margin-bottom:0; }
 .retreat-card .card-dates span{
   display:block;
   padding:0 2px;
+}
+@media (max-width: 600px){
+  .retreat-card .card-dates,
+  .retreat-card.immersion .card-dates{
+    grid-template-columns:repeat(2, minmax(0, 1fr));
+    row-gap:10px;
+  }
 }
 .retreat-card .card-footer{
   margin-top:auto;
@@ -407,16 +404,43 @@ p.lede:last-child{ margin-bottom:0; }
   padding-top:20px;
   border-top:1px solid var(--charcoal-2);
 }
-@media (max-width: 600px){
-  .retreat-card .card-dates{
-    grid-template-columns:repeat(2, minmax(0, 1fr));
-    row-gap:12px;
-  }
-  .retreat-card.immersion .card-dates{
-    grid-template-columns:repeat(2, minmax(0, 1fr));
-  }
-}
 
+.retreat-grid{
+  display:grid;
+  grid-template-columns: 1fr 1.35fr;
+  gap: clamp(24px, 4vw, 40px);
+}
+.retreat-card{
+  background: var(--charcoal);
+  border: 1px solid var(--charcoal-2);
+  border-radius: 4px;
+  overflow:hidden;
+  display:flex;
+  flex-direction:column;
+  opacity:0; transform: translateY(30px);
+  transition: opacity .8s var(--ease), transform .8s var(--ease);
+}
+.retreat-card.in-view{ opacity:1; transform:translateY(0); }
+.retreat-card.featured{ position:relative; }
+.retreat-card .card-media{ height: clamp(230px, 24vw, 300px); overflow:hidden; }
+.retreat-card.featured .card-media{ height: clamp(230px, 24vw, 300px); }
+.retreat-card .card-media img{ width:100%; height:100%; object-fit:cover; transition: transform .6s var(--ease); }
+.retreat-card:hover .card-media img{ transform: scale(1.05); }
+.retreat-card .card-body{ padding: 30px clamp(22px,3vw,34px) 34px; flex:1; display:flex; flex-direction:column; }
+.card-flag{
+  font-family: var(--font-label); font-weight:700; letter-spacing:.14em; text-transform:uppercase;
+  font-size:.7rem; color: var(--ink); background: var(--gold); display:inline-block;
+  padding: 5px 12px; border-radius: 2px; margin-bottom: 16px; align-self:flex-start;
+}
+.card-flag.is-floating{ position:absolute; top:22px; left:22px; z-index:2; margin-bottom:0; }
+.retreat-card h3{ color: var(--white); font-size: 1.5rem; margin-bottom: 12px; }
+.retreat-card p{ color: rgba(255,255,255,.72); font-size: .96rem; margin-bottom: 20px; }
+.retreat-card .card-footer{
+  margin-top:auto; display:flex; align-items:center; justify-content:space-between; gap:16px;
+  padding-top: 18px; border-top: 1px solid var(--charcoal-2);
+}
+.price-tag{ font-family: var(--font-label); color: var(--gold-light); letter-spacing:.04em; font-size: .95rem; }
+.price-tag em{ font-style: italic; opacity:.65; font-size:.82em; }
 .retreats .section-cta{ text-align:center; margin-top: 56px; }
 
 /* =========================================================
@@ -883,8 +907,10 @@ p.lede:last-child{ margin-bottom:0; }
        <h3>Traditional Shaolin Kung Fu &amp; Chi Kung</h3>
        <p>Find your balance through movement, stillness and the shared experience of traditional Kung Fu.</p>
        <div class="card-dates">
-         <span>22–29 May · 23–30 June</span>
-         <span>24–31 July · 11–18 September 2027</span>
+         <span>22–29 May</span>
+         <span>23–30 June</span>
+         <span>24–31 July</span>
+         <span>11–18 September</span>
        </div>
        <div class="card-footer">
          <a href="retreats.html" class="btn-ghost on-dark">Explore Retreats</a>
@@ -893,7 +919,7 @@ p.lede:last-child{ margin-bottom:0; }
    </article>
 
    <!-- TWO-WEEK IMMERSION -->
-   <article class="retreat-card immersion reveal">
+   <article class="retreat-card reveal">
      <div class="card-media">
        <img src="images/LNE_8118.webp"
             alt="Students practising traditional Kung Fu together during an immersive retreat in Corfu"
@@ -904,9 +930,9 @@ p.lede:last-child{ margin-bottom:0; }
        <h3>Traditional Shaolin Kung Fu &amp; Chi Kung</h3>
        <p>More time to deepen your practice, build meaningful connections and immerse yourself in the Nam Yang tradition.</p>
        <div class="card-dates">
-         <span>23 June – 7 July 2027</span>
-         <span>24 July – 7 August 2027</span>
-         <span>11–25 September 2027</span>
+         <span>23 June – 7 July</span>
+         <span>24 July – 7 August</span>
+         <span>11–25 September</span>
        </div>
        <div class="card-footer">
          <a href="retreats.html" class="btn-ghost on-dark">Explore Retreats</a>
