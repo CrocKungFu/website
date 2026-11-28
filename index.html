@@ -397,8 +397,14 @@ p.lede:last-child{ margin-bottom:0; }
   padding:0;
 }
 .retreat-card.immersion .card-dates{
-  font-size:1.12rem;
+  display:grid;
+  grid-template-columns:repeat(3, minmax(0, 1fr));
+  column-gap:18px;
+  row-gap:0;
+  align-items:center;
+  font-size:1.22rem;
   line-height:1.4;
+  text-align:center;
 }
 
 /* Fine adjustments for the narrower one-week card */
@@ -417,21 +423,25 @@ p.lede:last-child{ margin-bottom:0; }
 }
 .retreat-card:first-child .card-dates{
   gap:0;
-  font-size:.82rem;
-  letter-spacing:-.025em;
+  font-size:1.22rem;
+  letter-spacing:0;
 }
 .retreat-card:first-child .card-dates span{
   padding:0;
 }
 @media (max-width: 600px){
-  .retreat-card .card-dates,
-  .retreat-card.immersion .card-dates{
+  .retreat-card:first-child .card-dates{
     grid-template-columns:repeat(2, minmax(0, 1fr));
+    row-gap:12px;
+  }
+  .retreat-card.immersion .card-dates{
+    grid-template-columns:1fr;
     row-gap:10px;
+    text-align:left;
   }
 }
 .retreat-card .card-footer{
-  margin-top:auto;
+  margin-top:0;
   display:flex;
   align-items:center;
   justify-content:flex-start;
