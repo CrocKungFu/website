@@ -359,18 +359,19 @@ p.lede:last-child{ margin-bottom:0; }
 }
 .retreat-card .card-type{
   display:block;
+  text-align:center;
   font-family: var(--font-label);
-  font-size:.78rem;
+  font-size: .95rem;
   font-weight:700;
-  letter-spacing:.16em;
+  letter-spacing:.17em;
   color:var(--gold);
   text-transform:uppercase;
-  margin-bottom:14px;
+  margin-bottom:18px;
 }
 .retreat-card h3{
   color:var(--white);
-  font-size:clamp(1.25rem, 1.8vw, 1.55rem);
-  margin-bottom:14px;
+  font-size:clamp(1.35rem, 1.9vw, 1.65rem);
+  margin-bottom:16px;
 }
 .retreat-card p{
   color:rgba(255,255,255,.76);
@@ -378,14 +379,25 @@ p.lede:last-child{ margin-bottom:0; }
   margin-bottom:24px;
 }
 .retreat-card .card-dates{
+  display:grid;
+  grid-template-columns:repeat(4, minmax(0, 1fr));
+  align-items:start;
+  gap:8px;
   color:var(--gold-light);
   font-family:var(--font-label);
-  font-size:1rem;
-  line-height:1.7;
-  letter-spacing:.025em;
-  margin-bottom:24px;
+  font-size:.86rem;
+  line-height:1.45;
+  letter-spacing:.015em;
+  text-align:center;
+  margin: 4px 0 26px;
 }
-.retreat-card .card-dates span{ display:block; }
+.retreat-card.immersion .card-dates{
+  grid-template-columns:repeat(3, minmax(0, 1fr));
+}
+.retreat-card .card-dates span{
+  display:block;
+  padding:0 2px;
+}
 .retreat-card .card-footer{
   margin-top:auto;
   display:flex;
@@ -395,43 +407,16 @@ p.lede:last-child{ margin-bottom:0; }
   padding-top:20px;
   border-top:1px solid var(--charcoal-2);
 }
+@media (max-width: 600px){
+  .retreat-card .card-dates{
+    grid-template-columns:repeat(2, minmax(0, 1fr));
+    row-gap:12px;
+  }
+  .retreat-card.immersion .card-dates{
+    grid-template-columns:repeat(2, minmax(0, 1fr));
+  }
+}
 
-.retreat-grid{
-  display:grid;
-  grid-template-columns: 1fr 1.35fr;
-  gap: clamp(24px, 4vw, 40px);
-}
-.retreat-card{
-  background: var(--charcoal);
-  border: 1px solid var(--charcoal-2);
-  border-radius: 4px;
-  overflow:hidden;
-  display:flex;
-  flex-direction:column;
-  opacity:0; transform: translateY(30px);
-  transition: opacity .8s var(--ease), transform .8s var(--ease);
-}
-.retreat-card.in-view{ opacity:1; transform:translateY(0); }
-.retreat-card.featured{ position:relative; }
-.retreat-card .card-media{ height: clamp(230px, 24vw, 300px); overflow:hidden; }
-.retreat-card.featured .card-media{ height: clamp(230px, 24vw, 300px); }
-.retreat-card .card-media img{ width:100%; height:100%; object-fit:cover; transition: transform .6s var(--ease); }
-.retreat-card:hover .card-media img{ transform: scale(1.05); }
-.retreat-card .card-body{ padding: 30px clamp(22px,3vw,34px) 34px; flex:1; display:flex; flex-direction:column; }
-.card-flag{
-  font-family: var(--font-label); font-weight:700; letter-spacing:.14em; text-transform:uppercase;
-  font-size:.7rem; color: var(--ink); background: var(--gold); display:inline-block;
-  padding: 5px 12px; border-radius: 2px; margin-bottom: 16px; align-self:flex-start;
-}
-.card-flag.is-floating{ position:absolute; top:22px; left:22px; z-index:2; margin-bottom:0; }
-.retreat-card h3{ color: var(--white); font-size: 1.5rem; margin-bottom: 12px; }
-.retreat-card p{ color: rgba(255,255,255,.72); font-size: .96rem; margin-bottom: 20px; }
-.retreat-card .card-footer{
-  margin-top:auto; display:flex; align-items:center; justify-content:space-between; gap:16px;
-  padding-top: 18px; border-top: 1px solid var(--charcoal-2);
-}
-.price-tag{ font-family: var(--font-label); color: var(--gold-light); letter-spacing:.04em; font-size: .95rem; }
-.price-tag em{ font-style: italic; opacity:.65; font-size:.82em; }
 .retreats .section-cta{ text-align:center; margin-top: 56px; }
 
 /* =========================================================
@@ -880,7 +865,7 @@ p.lede:last-child{ margin-bottom:0; }
 <section class="retreats" id="retreats">
   <div class="container">
     <div class="section-intro reveal">
-      <h2 class="section-heading">Upcoming Retreats</h2>
+      <h2 class="section-heading">2027 Retreats</h2>
       <p class="early-bird-note">Early Bird prices available until 31 December 2026.</p>
     </div>
 
@@ -908,7 +893,7 @@ p.lede:last-child{ margin-bottom:0; }
    </article>
 
    <!-- TWO-WEEK IMMERSION -->
-   <article class="retreat-card reveal">
+   <article class="retreat-card immersion reveal">
      <div class="card-media">
        <img src="images/LNE_8118.webp"
             alt="Students practising traditional Kung Fu together during an immersive retreat in Corfu"
