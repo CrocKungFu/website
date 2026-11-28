@@ -374,7 +374,8 @@ p.lede:last-child{ margin-bottom:0; }
 .retreat-card .card-dates{
   display:flex;
   flex-direction:column;
-  align-items:flex-start;
+  align-items:center;
+  justify-content:center;
   gap:9px;
   min-height:114px;
   color:var(--gold-light);
@@ -382,16 +383,20 @@ p.lede:last-child{ margin-bottom:0; }
   font-size:1.02rem;
   line-height:1.35;
   letter-spacing:.01em;
-  text-align:left;
+  text-align:center;
   margin: 16px 0 22px;
 }
 .retreat-card:first-child .card-dates{
   display:grid;
   grid-template-columns:repeat(2, minmax(0, 1fr));
+  place-items:center;
+  align-content:space-evenly;
   column-gap:18px;
-  row-gap:60px;
+  row-gap:0;
+  min-height:150px;
   font-size:1.22rem;
   line-height:1.4;
+  text-align:center;
 }
 .retreat-card .card-dates span{
   display:block;
@@ -400,9 +405,11 @@ p.lede:last-child{ margin-bottom:0; }
 .retreat-card.immersion .card-dates{
   display:grid;
   grid-template-columns:repeat(3, minmax(0, 1fr));
+  place-items:center;
+  align-content:center;
   column-gap:18px;
   row-gap:0;
-  align-items:center;
+  min-height:150px;
   font-size:1.22rem;
   line-height:1.4;
   text-align:center;
@@ -432,6 +439,10 @@ p.lede:last-child{ margin-bottom:0; }
 }
 @media (max-width: 600px){
   .retreat-card .card-dates{
+    min-height:0;
+  }
+  .retreat-card:first-child .card-dates,
+  .retreat-card.immersion .card-dates{
     min-height:0;
   }
   .retreat-card:first-child .card-dates{
