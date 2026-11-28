@@ -352,37 +352,41 @@ p.lede:last-child{ margin-bottom:0; }
 .retreats h2{ color: var(--gold); }
 .retreats .section-intro{ margin-bottom: 56px; }
 .retreats .early-bird-note{
-  margin-top: 12px;
-  color: rgba(255,255,255,.68);
-  font-size: .9rem;
+  margin: 12px auto 0;
+  text-align: center;
+  color: rgba(255,255,255,.82);
+  font-size: .95rem;
+  font-weight: 700;
   letter-spacing: .015em;
 }
 .retreat-card .card-type{
   display:block;
   text-align:center;
   font-family: var(--font-label);
-  font-size:.88rem;
+  font-size:1.4rem;
   font-weight:700;
-  letter-spacing:.16em;
+  letter-spacing:.13em;
+  line-height:1.1;
   color:var(--gold);
   text-transform:uppercase;
-  margin-bottom:14px;
+  margin-bottom:20px;
 }
 .retreat-card .card-dates{
   display:grid;
   grid-template-columns:repeat(4, minmax(0, 1fr));
-  align-items:start;
-  gap:6px;
+  align-items:center;
+  gap:4px;
   color:var(--gold-light);
   font-family:var(--font-label);
-  font-size:.78rem;
-  line-height:1.45;
+  font-size:.94rem;
+  line-height:1.35;
   letter-spacing:0;
   text-align:center;
-  margin: 4px 0 24px;
+  margin: 12px 0 30px;
 }
 .retreat-card.immersion .card-dates{
   grid-template-columns:repeat(3, minmax(0, 1fr));
+  font-size:1.05rem;
 }
 .retreat-card .card-dates span{
   display:block;
@@ -426,15 +430,15 @@ p.lede:last-child{ margin-bottom:0; }
 .retreat-card.featured .card-media{ height: clamp(230px, 24vw, 300px); }
 .retreat-card .card-media img{ width:100%; height:100%; object-fit:cover; transition: transform .6s var(--ease); }
 .retreat-card:hover .card-media img{ transform: scale(1.05); }
-.retreat-card .card-body{ padding: 30px clamp(22px,3vw,34px) 34px; flex:1; display:flex; flex-direction:column; }
+.retreat-card .card-body{ padding: 34px clamp(24px,3vw,36px) 38px; flex:1; display:flex; flex-direction:column; }
 .card-flag{
   font-family: var(--font-label); font-weight:700; letter-spacing:.14em; text-transform:uppercase;
   font-size:.7rem; color: var(--ink); background: var(--gold); display:inline-block;
   padding: 5px 12px; border-radius: 2px; margin-bottom: 16px; align-self:flex-start;
 }
 .card-flag.is-floating{ position:absolute; top:22px; left:22px; z-index:2; margin-bottom:0; }
-.retreat-card h3{ color: var(--white); font-size: 1.5rem; margin-bottom: 12px; }
-.retreat-card p{ color: rgba(255,255,255,.72); font-size: .96rem; margin-bottom: 20px; }
+.retreat-card h3{ color: var(--white); font-size: 1.5rem; margin-bottom: 16px; }
+.retreat-card p{ color: rgba(255,255,255,.76); font-size: .98rem; line-height:1.7; margin-bottom: 22px; }
 .retreat-card .card-footer{
   margin-top:auto; display:flex; align-items:center; justify-content:space-between; gap:16px;
   padding-top: 18px; border-top: 1px solid var(--charcoal-2);
