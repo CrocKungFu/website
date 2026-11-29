@@ -1057,6 +1057,7 @@ p.lede:last-child{ margin-bottom:0; }
 .format-columns{
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: stretch;
   gap: 52px;
 }
 .format-column{
@@ -1064,6 +1065,8 @@ p.lede:last-child{ margin-bottom:0; }
   position: relative;
   display: flex;
   flex-direction: column;
+  height: 100%;
+  box-sizing: border-box;
 }
 .format-column + .format-column::before{
   content: "";
@@ -1156,6 +1159,7 @@ p.lede:last-child{ margin-bottom:0; }
   .format-header h2{ font-size: 2rem; }
   .format-header p{ font-size: .98rem; }
   .format-columns{ grid-template-columns: 1fr; gap: 38px; }
+  .format-column{ height: auto; }
   .format-column + .format-column{
     border-top: 1px solid #6B5125;
     padding-top: 36px;
