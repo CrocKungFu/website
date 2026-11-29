@@ -1075,12 +1075,14 @@ p.lede:last-child{ margin-bottom:0; }
 .format-label{
   display: block;
   font-family: var(--font-label);
-  font-size: .88rem;
+  font-size: clamp(2.1rem, 3vw, 2.5rem);
   font-weight: 700;
-  letter-spacing: .16em;
+  line-height: 1.08;
+  letter-spacing: .09em;
   text-transform: uppercase;
   color: var(--gold);
-  margin-bottom: 16px;
+  min-height: 2.16em;
+  margin-bottom: 20px;
 }
 .format-column h3{
   color: var(--bone);
