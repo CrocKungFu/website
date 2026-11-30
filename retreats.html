@@ -808,65 +808,124 @@ p.lede:last-child{ margin-bottom:0; }
 }
 
 /* =========================================================
-   SECTION 9 — ACCOMMODATION
+   SECTION 9 — WHERE YOU WILL STAY
    ========================================================= */
 .accommodation-section{
   padding: 110px 0;
   background: var(--bone);
 }
-.accommodation-section h2{ color: var(--gold); margin-bottom: 22px; }
-.accommodation-intro{
-  max-width: 640px;
-  font-size:1rem;
-  color:var(--charcoal);
-  opacity:.9;
-  line-height:1.7;
-  margin-bottom:52px;
-}
-.accommodation-inner{
-  display: grid;
-  grid-template-columns: 1fr 2fr;
-  gap: clamp(40px, 5vw, 72px);
-  align-items: flex-start;
-}
-.accommodation-img-wrap{
-  opacity:0; transform: translateX(-30px);
-  transition: opacity .9s var(--ease), transform .9s var(--ease);
-}
-.accommodation-img-wrap.in-view{ opacity:1; transform:translateX(0); }
-.accommodation-img{
-  width:100%;
-  border-radius:4px;
-  object-fit:cover;
-}
-.accommodation-img + .accommodation-img{
-  margin-top:16px;
-}
-.info-blocks{ display:flex; flex-direction:column; gap:32px; }
-.info-block{
-  opacity:0; transform: translateY(20px);
-  transition: opacity .7s var(--ease), transform .7s var(--ease);
-}
-.info-block.in-view{ opacity:1; transform:translateY(0); }
-.info-block:nth-child(2){ transition-delay:.12s; }
-.info-block:nth-child(3){ transition-delay:.24s; }
-.info-block:nth-child(4){ transition-delay:.36s; }
-.info-block h4{
-  font-family: var(--font-label);
-  font-size: 0.8rem;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
+.accommodation-section h2{
   color: var(--gold);
-  margin-bottom: 8px;
+  margin-bottom: 22px;
 }
-.info-block p{ font-size:.94rem; color:var(--charcoal); opacity:.88; line-height:1.7; }
-.info-note{
-  margin-top:36px;
-  padding: 22px 28px;
+.accommodation-intro{
+  max-width: 760px;
+  font-size: 1rem;
+  color: var(--charcoal);
+  opacity: .9;
+  line-height: 1.7;
+  margin-bottom: 52px;
+}
+.stay-grid{
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px;
+}
+.stay-card{
+  min-width: 0;
+}
+.stay-card-image{
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  object-position: center;
+}
+.stay-card h3,
+.cottage-presentation h3{
+  font-family: var(--font-display);
+  color: var(--charcoal);
+  font-size: 1.45rem;
+  font-weight: 500;
+  line-height: 1.2;
+  margin: 18px 0 9px;
+}
+.stay-card p,
+.cottage-presentation p{
+  color: var(--charcoal);
+  opacity: .88;
+  font-size: .94rem;
+  line-height: 1.7;
+}
+.stay-facilities{
+  margin-top: 38px;
+  padding: 20px 26px;
   border-left: 2px solid var(--gold);
   background: rgba(251,186,58,.07);
 }
-.info-note p{ font-size:.92rem; color:var(--charcoal); opacity:.85; line-height:1.65; font-style:italic; }
+.stay-facilities h3{
+  font-family: var(--font-label);
+  color: var(--gold);
+  font-size: .82rem;
+  font-weight: 700;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  margin-bottom: 9px;
+}
+.stay-facilities p{
+  color: var(--charcoal);
+  opacity: .88;
+  font-size: .94rem;
+  line-height: 1.7;
+}
+.cottage-presentation{
+  margin-top: 64px;
+  padding-top: 42px;
+  border-top: 1px solid rgba(107,81,37,.35);
+}
+.cottage-gallery{
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+.cottage-gallery img{
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  object-position: center;
+}
+.cottage-presentation h3{
+  margin-top: 24px;
+}
+.cottage-presentation p{
+  max-width: 850px;
+}
+.stay-closing{
+  max-width: 760px;
+  margin: 42px auto 0;
+  text-align: center;
+  color: var(--charcoal);
+  opacity: .88;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.08rem;
+  line-height: 1.6;
+}
+@media (max-width: 980px){
+  .stay-grid{ grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 34px 26px; }
+  .cottage-gallery{ gap: 14px; }
+}
+@media (max-width: 640px){
+  .accommodation-section{ padding: 76px 0; }
+  .stay-grid{ grid-template-columns: 1fr; gap: 34px; }
+  .stay-card-image{ aspect-ratio: 16 / 10; }
+  .stay-facilities{ margin-top: 32px; padding: 20px 22px; }
+  .cottage-presentation{ margin-top: 46px; padding-top: 32px; }
+  .cottage-gallery{ grid-template-columns: 1fr; gap: 16px; }
+  .cottage-gallery img{ aspect-ratio: 16 / 10; }
+  .stay-closing{ margin-top: 34px; }
+}
 
 /* =========================================================
    SECTION 10 — TESTIMONIALS
@@ -1182,13 +1241,11 @@ p.lede:last-child{ margin-bottom:0; }
   .pillars-grid,
   .why-section .split-inner,
   .for-me-section .split-inner,
-  .accommodation-inner,
   .beyond-sub-grid,
   .footer-grid{ grid-template-columns:1fr; }
   .for-me-text{ order:1; }
   .for-me-media{ order:2; }
   .why-media, .for-me-media{ aspect-ratio: 16/9; }
-  .accommodation-img-wrap{ max-width:360px; }
   .testimonial-card{ padding:32px 28px; }
 }
 @media (max-width: 640px){
@@ -1547,36 +1604,48 @@ p.lede:last-child{ margin-bottom:0; }
   </div>
 </section>
 
-<!-- ===================== SECTION 9 — ACCOMMODATION ===================== -->
-<section class="accommodation-section" aria-label="Accommodation and practical information">
+<!-- ===================== SECTION 9 — WHERE YOU WILL STAY ===================== -->
+<section class="accommodation-section" aria-label="Where you will stay">
   <div class="container">
-    <h2 class="section-heading">Accommodation &amp; Practical Information</h2>
-    <p class="accommodation-intro">Everything is designed to keep the retreat experience simple and stress-free, allowing you to focus on your training, recovery and time in Corfu.</p>
-    <div class="accommodation-inner">
-      <div class="accommodation-img-wrap">
-        <img class="accommodation-img" src="images/Retreats-Section%209.webp" alt="Room at Margarita Pension — clean, comfortable accommodation in Arillas">
-        <img class="accommodation-img" alt="Retreat meals" src="images/Retreats-Section%209%20B.webp" style="object-position:center 25%; max-height:280px;">
-      </div>
-      <div>
-        <div class="info-blocks">
-          <div class="info-block">
-            <h4>Accommodation</h4>
-            <p>Private or shared studio accommodation is available at Margarita Pension, located just a few minutes' walk from both the beach and the training venue. Simple, comfortable and conveniently located, it provides an ideal base for the retreat week.</p>
-          </div>
-          <div class="info-block">
-            <h4>Food &amp; Daily Life</h4>
-            <p>Tea breaks and shared evening meals during training days are included. Dinner is enjoyed together at Thomas' home, featuring homemade Greek food and time to connect with fellow participants. For breakfast and lunch, Arillas offers a wide variety of cafés, bakeries and restaurants within easy walking distance, catering to most dietary preferences.</p>
-          </div>
-          <div class="info-block">
-            <h4>Getting Here</h4>
-            <p>The nearest airport is Corfu International Airport (CFU). Airport transfers can be arranged upon request. Arillas is approximately one hour from the airport by car.</p>
-          </div>
-        </div>
-        <div class="info-note">
-          <p>No previous martial arts experience is required. Training is adapted to different ages, abilities and levels of experience.</p>
-        </div>
-      </div>
+    <h2 class="section-heading">Where You Will Stay</h2>
+    <p class="accommodation-intro">Stay with us at our home in Arillas, surrounded by greenery and within walking distance of the beach and village. Choose from different accommodation options, each offering its own way to enjoy a simple and welcoming stay during your retreat.</p>
+
+    <div class="stay-grid">
+      <article class="stay-card">
+        <img class="stay-card-image" src="images/Tent.webp" alt="Camping area surrounded by greenery at the Nam Yang property" loading="lazy">
+        <h3>Camping</h3>
+        <p>For those who enjoy a closer connection with nature, camping offers a simple and peaceful stay surrounded by the greenery of the property.</p>
+      </article>
+
+      <article class="stay-card">
+        <img class="stay-card-image" src="images/Caravan.webp" alt="Caravan accommodation in the garden at the Nam Yang property" loading="lazy">
+        <h3>Caravan</h3>
+        <p>A cosy and practical option offering your own sheltered space within the garden.</p>
+      </article>
+
+      <article class="stay-card">
+        <img class="stay-card-image" src="images/Green%20house.webp" alt="Green House cabin nestled in the garden" loading="lazy">
+        <h3>Green House</h3>
+        <p>A small, characterful cabin nestled in the garden, offering a more sheltered and private place to stay.</p>
+      </article>
     </div>
+
+    <div class="stay-facilities">
+      <h3>Shared Kitchen &amp; Bathroom</h3>
+      <p>The Camping, Caravan and Green House options share access to a common kitchen and bathroom facilities on the property.</p>
+    </div>
+
+    <div class="cottage-presentation">
+      <div class="cottage-gallery">
+        <img src="images/Cottage.webp" alt="Exterior of the Cottage at the Nam Yang property" loading="lazy">
+        <img src="images/cottagebedroom.webp" alt="Bedroom inside the Cottage" loading="lazy">
+        <img src="images/cottage%20living%20room.webp" alt="Living room inside the Cottage" loading="lazy">
+      </div>
+      <h3>Cottage</h3>
+      <p>A self-contained cottage offering more independence, with its own kitchen and bathroom facilities. The Cottage is also a shared accommodation option, allowing participants to stay together while enjoying a more private and independent space.</p>
+    </div>
+
+    <p class="stay-closing">Whichever option you choose, you'll be staying in the same welcoming environment, with the retreat community close by.</p>
   </div>
 </section>
 
