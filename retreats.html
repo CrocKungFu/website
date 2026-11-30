@@ -1403,7 +1403,28 @@ p.lede:last-child{ margin-bottom:0; }
 .selector-contact{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:22px;font-size:.88rem;color:rgba(255,255,255,.66);}
 .selector-contact a{color:var(--gold-light);text-decoration:underline;text-underline-offset:3px;}
 .selector-error{display:none;color:#ffd2c9;font-size:.84rem;margin-top:12px;}
+
 .selector-error.visible{display:block;}
+.selector-selection-summary{margin:0 0 24px;padding:17px 19px;background:rgba(16,15,14,.38);border:1px solid rgba(251,186,58,.22);border-left:2px solid var(--gold);}
+.selector-selection-kicker{font:600 .7rem var(--font-label);letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:9px;}
+.selector-selection-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 22px;}
+.selector-selection-item{font-size:.84rem;line-height:1.55;color:rgba(255,255,255,.62);}
+.selector-selection-item strong{display:block;color:rgba(255,255,255,.9);font-weight:500;}
+.selector-enquiry .selector-enquiry-title{color:var(--gold-light);font-family:var(--font-display);font-size:1.55rem;font-weight:500;margin-bottom:9px;}
+.selector-enquiry-intro{max-width:720px;line-height:1.7;}
+.selector-input{border-radius:2px;}
+.selector-input:focus{outline:none;border-color:var(--gold);}
+.selector-action{min-width:190px;transition:background .2s ease,transform .2s ease;}
+.selector-action:hover{transform:translateY(-1px);}
+.selector-action:disabled{opacity:.65;cursor:wait;transform:none;}
+.selector-form-status{display:none;margin-top:16px;padding:16px 18px;border:1px solid rgba(251,186,58,.28);background:rgba(251,186,58,.07);}
+.selector-form-status.visible{display:block;}
+.selector-form-status h5{font:500 1.2rem var(--font-display);color:var(--gold-light);margin:0 0 6px;}
+.selector-form-status p{font-size:.87rem;color:rgba(255,255,255,.78);line-height:1.65;margin:0;}
+.selector-form-error{display:none;color:#ffd2c9;font-size:.84rem;margin-top:12px;}
+.selector-form-error.visible{display:block;}
+@media(max-width:560px){.selector-selection-summary{padding:15px 14px;}.selector-selection-grid{grid-template-columns:1fr 1fr;gap:9px 14px;}.selector-selection-item{font-size:.8rem;}}
+
 @media(max-width:850px){#accommodationOptions{grid-template-columns:repeat(3,minmax(0,1fr));}.selector-options{grid-template-columns:repeat(2,minmax(0,1fr));}.selector-price-panel{grid-template-columns:1fr;}.selector-summary{border-left:0;border-top:1px solid rgba(255,255,255,.18);padding:16px 0 0;}}
 @media(max-width:560px){#accommodationOptions{grid-template-columns:repeat(2,minmax(0,1fr));}.retreat-selector{padding:62px 0;}.selector-step{padding:24px 0;}.selector-options{grid-template-columns:1fr 1fr;gap:8px;}.selector-option{padding:13px 11px;font-size:.82rem;min-height:58px;}.selector-price-panel{padding:21px 18px;}.selector-enquiry{padding:20px 16px;}.selector-form-grid{grid-template-columns:1fr;}.selector-field-full{grid-column:auto;}.selector-suboptions{grid-template-columns:1fr;}}
 
@@ -1925,18 +1946,43 @@ p.lede:last-child{ margin-bottom:0; }
       <div class="selector-package" id="packageInclusions" aria-live="polite"><strong>Included:</strong><br>Traditional Shaolin Kung Fu and Chi Kung training, retreat dinners and accommodation for the full duration of the stay.<br><strong>Not included:</strong> Breakfast and lunch, flights and transfers.</div>
 
       <div class="selector-enquiry" id="enquiryPanel" aria-labelledby="enquiryTitle">
-        <h4 id="enquiryTitle">Ask for Availability</h4>
-        <p class="selector-enquiry-intro">Send us your selection and we'll be in touch personally to confirm availability and answer any questions.</p>
-        <form id="retreatEnquiryForm">
+        <h4 class="selector-enquiry-title" id="enquiryTitle">Send Your Retreat Enquiry</h4>
+        <p class="selector-enquiry-intro">Your retreat selection is ready. Leave your contact details below and I'll personally get back to you to confirm availability, answer your questions and help you with the next steps.</p>
+
+        <div class="selector-selection-summary" aria-live="polite">
+          <p class="selector-selection-kicker">Your Selection</p>
+          <div class="selector-selection-grid">
+            <div class="selector-selection-item">Retreat duration<strong id="enquiryDuration">—</strong></div>
+            <div class="selector-selection-item">Selected dates<strong id="enquiryDates">—</strong></div>
+            <div class="selector-selection-item">Accommodation<strong id="enquiryAccommodation">—</strong></div>
+            <div class="selector-selection-item" id="enquiryArrangementItem">Arrangement<strong id="enquiryArrangement">—</strong></div>
+            <div class="selector-selection-item">Price per person<strong id="enquiryPerPerson">—</strong></div>
+            <div class="selector-selection-item" id="enquiryTotalItem">Total price<strong id="enquiryTotal">—</strong></div>
+            <div class="selector-selection-item">Pricing level<strong id="enquiryPricing">—</strong></div>
+          </div>
+        </div>
+
+        <form id="retreatEnquiryForm" action="https://formsubmit.co/crockungfu@gmail.com" method="POST">
+          <input type="hidden" name="_subject" id="retreatEmailSubject" value="New retreat enquiry — Nam Yang Greece">
+          <input type="hidden" name="_captcha" value="false">
+          <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;opacity:0;">
+          <input type="hidden" name="_replyto" id="retreatReplyTo">
+          <input type="hidden" name="Retreat selection details" id="retreatSelectionDetails">
+          <input type="hidden" name="Submission date and time" id="retreatSubmittedAt">
           <div class="selector-form-grid">
             <div class="selector-field"><label for="retreatName">Name *</label><input class="selector-input" id="retreatName" name="name" autocomplete="name" required></div>
             <div class="selector-field"><label for="retreatEmail">Email address *</label><input class="selector-input" id="retreatEmail" name="email" type="email" autocomplete="email" required></div>
-            <div class="selector-field selector-field-full"><label for="retreatMessage">Message (optional)</label><textarea class="selector-input" id="retreatMessage" name="message" rows="3" placeholder="Anything you'd like us to know?"></textarea></div>
+            <div class="selector-field selector-field-full"><label for="retreatMessage">Message (optional)</label><textarea class="selector-input" id="retreatMessage" name="message" rows="3" placeholder="Anything you'd like me to know?"></textarea></div>
           </div>
           <p class="selector-error" id="selectorError" role="alert">Please choose your retreat dates and accommodation before continuing.</p>
-          <button type="submit" class="selector-action">Prepare Availability Enquiry</button>
-          <p class="selector-form-hint">This opens a pre-filled email in your email application. Your enquiry is not a confirmed booking; we'll confirm availability with you personally.</p>
+          <button type="submit" class="selector-action" id="retreatSubmitButton">Send Enquiry</button>
+          <p class="selector-form-hint">Your enquiry is not a confirmed booking or accommodation reservation. I'll personally confirm availability with you.</p>
+          <p class="selector-form-error" id="retreatFormError" role="alert">Your enquiry could not be sent just now. Please try again in a moment, or contact me directly.</p>
         </form>
+        <div class="selector-form-status" id="retreatFormSuccess" role="status" aria-live="polite">
+          <h5>Thank you for your enquiry!</h5>
+          <p>Your message has been received. I'll personally review your selection and get back to you as soon as possible to confirm availability and discuss the next steps.</p>
+        </div>
       </div>
       <div class="selector-contact"><span>Prefer a personal conversation?</span><a href="https://wa.me/33749085814" target="_blank" rel="noopener">Speak With Thomas</a></div>
     </div>
@@ -2106,19 +2152,103 @@ p.lede:last-child{ margin-bottom:0; }
     else inclusion+='<br>'+nights+' nights of accommodation.';
     document.getElementById('packageInclusions').innerHTML=inclusion;
     enquiry.classList.add('is-open');
+    refreshEnquirySummary();
   }
   root.querySelectorAll('[data-date]').forEach(function(b){b.addEventListener('click',function(){selectedDate=b.dataset.date;setSelected(b,'[data-date]');update();});});
   root.querySelectorAll('[data-config]').forEach(function(b){b.addEventListener('click',function(){if(!b.disabled)setConfig(b.dataset.config,b);});});
   root.querySelectorAll('[data-accommodation]').forEach(function(b){b.addEventListener('click',function(){if(!b.disabled)setConfig(b.dataset.accommodation,b);});});
   root.querySelectorAll('[data-occupancy]').forEach(function(b){b.addEventListener('click',function(){participantCount=Number(b.dataset.occupancy);setSelected(b,'[data-occupancy]');update();});});
-  document.getElementById('retreatEnquiryForm').addEventListener('submit',function(e){
-    e.preventDefault();if(!selectedDate||!selectedConfig||(occupancyBox.hidden===false&&!participantCount)){error.classList.add('visible');return;}error.classList.remove('visible');
-    var d=dates[selectedDate],count=participantCount,per=packagePrice(d,selectedConfig,count,earlyBird?0:1),normal=packagePrice(d,selectedConfig,count,1),level=earlyBird?'Early Bird':'Standard';
-    var arrangement=selectedConfig==='own'?'Accommodation arranged independently':(selectedConfig==='camping'?'Single Traveler':(count===2?'Couple Sharing a Room':'Single Traveler'));
-    var lines=['NAM YANG GREECE — NEW RETREAT ENQUIRY','', 'Name: '+document.getElementById('retreatName').value.trim(),'Email: '+document.getElementById('retreatEmail').value.trim(),'Retreat duration: '+d.duration,'Selected dates: '+d.label,'Accommodation: '+configNames[selectedConfig],'Arrangement: '+arrangement,'Number of participants: '+count,'Package price per person: '+euro(per),'Total estimated package price: '+euro(per*count),'Pricing level: '+level];
-    if(earlyBird)lines.push('Standard price per person: '+euro(normal),'Saving per person: '+euro(normal-per),'Total saving: '+euro((normal-per)*count));
-    var msg=document.getElementById('retreatMessage').value.trim();if(msg)lines.push('','Message: '+msg);lines.push('','Submitted: '+new Date().toLocaleString());
-    window.location.href='mailto:crockungfu@gmail.com?subject='+encodeURIComponent('Retreat availability enquiry — '+d.label)+'&body='+encodeURIComponent(lines.join('\n'));
+  var enquiryForm=document.getElementById('retreatEnquiryForm');
+  var submitButton=document.getElementById('retreatSubmitButton');
+  var successPanel=document.getElementById('retreatFormSuccess');
+  var sendError=document.getElementById('retreatFormError');
+
+  function selectionDetails(){
+    var d=dates[selectedDate],count=participantCount;
+    var level=earlyBird?'Early Bird':'Standard';
+    var per=packagePrice(d,selectedConfig,count,earlyBird?0:1);
+    var normal=packagePrice(d,selectedConfig,count,1);
+    var arrangement=selectedConfig==='own'?'Not applicable — own accommodation':
+      (selectedConfig==='camping'?'Single participant':
+      (count===2?'Couple sharing a room':'Single traveller'));
+    var total=per*count;
+    var items=[
+      'Retreat duration: '+d.duration,
+      'Selected dates: '+d.label,
+      'Accommodation: '+configNames[selectedConfig],
+      'Arrangement: '+arrangement,
+      'Number of participants: '+count,
+      'Pricing level: '+level,
+      'Package price per person: '+euro(per),
+      'Total estimated package price: '+euro(total)
+    ];
+    if(earlyBird)items.push('Standard price per person: '+euro(normal),'Saving per person: '+euro(normal-per),'Total saving: '+euro((normal-per)*count));
+    return {d:d,count:count,per:per,total:total,level:level,arrangement:arrangement,items:items};
+  }
+
+  function refreshEnquirySummary(){
+    if(!selectedDate||!selectedConfig||(occupancyBox.hidden===false&&!participantCount))return;
+    var details=selectionDetails();
+    document.getElementById('enquiryDuration').textContent=details.d.duration;
+    document.getElementById('enquiryDates').textContent=details.d.label;
+    document.getElementById('enquiryAccommodation').textContent=configNames[selectedConfig];
+    document.getElementById('enquiryArrangement').textContent=details.arrangement;
+    document.getElementById('enquiryPerPerson').textContent=euro(details.per);
+    document.getElementById('enquiryPricing').textContent=details.level+' pricing';
+    document.getElementById('enquiryTotal').textContent=euro(details.total)+' · '+details.count+' participant'+(details.count===1?'':'s');
+    document.getElementById('enquiryTotalItem').hidden=details.count===1;
+    document.getElementById('enquiryArrangementItem').hidden=selectedConfig==='own';
+  }
+
+  enquiryForm.addEventListener('submit',function(e){
+    e.preventDefault();
+    if(!enquiryForm.reportValidity())return;
+    if(!selectedDate||!selectedConfig||(occupancyBox.hidden===false&&!participantCount)){
+      error.classList.add('visible');return;
+    }
+    error.classList.remove('visible');
+    sendError.classList.remove('visible');
+    var details=selectionDetails();
+    var submittedAt=new Date();
+    var timestamp=submittedAt.toLocaleString(undefined,{dateStyle:'long',timeStyle:'short'});
+    var message=document.getElementById('retreatMessage').value.trim();
+    var emailLines=[
+      'NAM YANG GREECE — NEW RETREAT ENQUIRY','',
+      'Name: '+document.getElementById('retreatName').value.trim(),
+      'Email: '+document.getElementById('retreatEmail').value.trim(),
+      '',
+      'RETREAT SELECTION'
+    ].concat(details.items);
+    if(message)emailLines.push('','Message:',message);
+    emailLines.push('','Submitted: '+timestamp,'Submission timestamp (ISO): '+submittedAt.toISOString());
+
+    document.getElementById('retreatEmailSubject').value='Retreat enquiry — '+details.d.label;
+    document.getElementById('retreatReplyTo').value=document.getElementById('retreatEmail').value.trim();
+    document.getElementById('retreatSelectionDetails').value=details.items.join('\n');
+    document.getElementById('retreatSubmittedAt').value=timestamp+' (ISO: '+submittedAt.toISOString()+')';
+
+    submitButton.disabled=true;
+    submitButton.textContent='Sending…';
+    var formData=new FormData(enquiryForm);
+    fetch('https://formsubmit.co/ajax/crockungfu@gmail.com',{
+      method:'POST',
+      body:formData,
+      headers:{'Accept':'application/json'}
+    })
+    .then(function(response){
+      if(!response.ok)throw new Error('The enquiry service returned an error.');
+      return response.json();
+    })
+    .then(function(result){
+      if(!result||result.success!=='true')throw new Error('The enquiry service did not confirm receipt.');
+      enquiryForm.style.display='none';
+      successPanel.classList.add('visible');
+    })
+    .catch(function(){
+      sendError.classList.add('visible');
+      submitButton.disabled=false;
+      submitButton.textContent='Send Enquiry';
+    });
   });
   update();
 })();
