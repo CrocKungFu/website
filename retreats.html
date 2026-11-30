@@ -992,7 +992,110 @@ p.lede:last-child{ margin-bottom:0; }
 .attrib-country{ font-size:.78rem; color:rgba(255,255,255,.45); margin-top:2px; }
 
 /* =========================================================
-   SECTION 11 — FINAL INVITATION
+   SECTION 11 — FOOD & SHARED MEALS
+   ========================================================= */
+.food-section{
+  padding: 110px 0;
+  background: var(--bone);
+}
+.food-section h2{
+  color: var(--gold);
+  margin-bottom: 22px;
+}
+.food-intro{
+  max-width: 800px;
+  color: var(--charcoal);
+  opacity: .9;
+  font-size: 1rem;
+  line-height: 1.75;
+  margin-bottom: 48px;
+}
+.food-gallery{
+  display: grid;
+  grid-template-columns: 1.45fr 1fr;
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+.food-gallery img{
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: cover;
+  object-position: center;
+}
+.food-gallery .food-table{
+  grid-row: 1 / span 2;
+  aspect-ratio: 5 / 4;
+}
+.food-gallery .food-detail,
+.food-gallery .food-host{
+  aspect-ratio: 5 / 3;
+}
+.food-kitchen{
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: clamp(32px, 5vw, 68px);
+  margin-top: 76px;
+  padding-top: 56px;
+  border-top: 1px solid rgba(107,81,37,.28);
+}
+.food-kitchen-image img{
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  object-position: center;
+}
+.food-kitchen-copy h3{
+  color: var(--charcoal);
+  font-family: var(--font-display);
+  font-size: clamp(1.55rem, 2.2vw, 2rem);
+  font-weight: 500;
+  line-height: 1.2;
+  margin-bottom: 20px;
+}
+.food-kitchen-copy p{
+  color: var(--charcoal);
+  opacity: .9;
+  font-size: 1rem;
+  line-height: 1.75;
+  margin-bottom: 16px;
+}
+.food-kitchen-copy p:last-child{ margin-bottom: 0; }
+@media (max-width: 760px){
+  .food-section{ padding: 76px 0; }
+  .food-intro{ margin-bottom: 34px; }
+  .food-gallery{
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto auto;
+    gap: 12px;
+  }
+  .food-gallery .food-table{
+    grid-column: 1 / -1;
+    grid-row: auto;
+    aspect-ratio: 16 / 9;
+  }
+  .food-gallery .food-detail,
+  .food-gallery .food-host{
+    aspect-ratio: 4 / 5;
+  }
+  .food-kitchen{
+    grid-template-columns: 1fr;
+    gap: 26px;
+    margin-top: 52px;
+    padding-top: 38px;
+  }
+}
+@media (max-width: 480px){
+  .food-gallery{ grid-template-columns: 1fr; }
+  .food-gallery .food-detail,
+  .food-gallery .food-host{ aspect-ratio: 16 / 10; }
+}
+
+/* =========================================================
+   SECTION 12 — FINAL INVITATION
    ========================================================= */
 .final-cta{
   position:relative;
@@ -1681,7 +1784,32 @@ p.lede:last-child{ margin-bottom:0; }
   </div>
 </section>
 
-<!-- ===================== SECTION 11 — FINAL INVITATION ===================== -->
+<!-- ===================== SECTION 11 — FOOD & SHARED MEALS ===================== -->
+<section class="food-section" aria-label="Food and shared meals">
+  <div class="container">
+    <h2 class="section-heading">Food &amp; Shared Meals</h2>
+    <p class="food-intro">Good food is an important part of life at Nam Yang. After a day of training, we come together to enjoy home-cooked dinners prepared by Ageliki, with fresh, nourishing food and the pleasure of sharing a meal around the table. These evenings are often among the most appreciated moments of the retreat.</p>
+
+    <div class="food-gallery">
+      <img class="food-table" src="images/table.webp" alt="The shared dinner table prepared for the retreat" loading="lazy">
+      <img class="food-detail" src="images/Salad.webp" alt="Freshly prepared salad served at a retreat dinner" loading="lazy">
+      <img class="food-host" src="images/ageliki.webp" alt="Ageliki serving dinner to retreat participants" loading="lazy">
+    </div>
+
+    <div class="food-kitchen">
+      <div class="food-kitchen-image">
+        <img src="images/kitchen.webp" alt="The communal kitchen at the Nam Yang property" loading="lazy">
+      </div>
+      <div class="food-kitchen-copy">
+        <h3>Your Own Rhythm During the Day</h3>
+        <p>The communal kitchen is fully equipped and available for participants to prepare their own breakfast and lunch, giving everyone the freedom to follow their own rhythm.</p>
+        <p>And when you feel like eating out, Arillas offers a lovely variety of restaurants, from traditional Greek food to different international cuisines, all within walking distance of the property.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== SECTION 12 — FINAL INVITATION ===================== -->
 <section class="final-cta" aria-label="Train with us in Corfu">
   <div class="final-cta-media">
     <img src="images/Retreats-Section%2011.webp" alt="Thomas leading students through golden-hour beach training in Corfu">
