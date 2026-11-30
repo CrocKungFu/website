@@ -2167,23 +2167,17 @@ p.lede:last-child{ margin-bottom:0; }
     var d=dates[selectedDate],count=participantCount;
     var level=earlyBird?'Early Bird':'Standard';
     var per=packagePrice(d,selectedConfig,count,earlyBird?0:1);
-    var normal=packagePrice(d,selectedConfig,count,1);
-    var arrangement=selectedConfig==='own'?'Not applicable — own accommodation':
-      (selectedConfig==='camping'?'Single participant':
-      (count===2?'Couple sharing a room':'Single traveller'));
     var total=per*count;
     var items=[
+      'RETREAT SELECTION',
       'Retreat duration: '+d.duration,
       'Selected dates: '+d.label,
       'Accommodation: '+configNames[selectedConfig],
-      'Arrangement: '+arrangement,
-      'Number of participants: '+count,
-      'Pricing level: '+level,
-      'Package price per person: '+euro(per),
-      'Total estimated package price: '+euro(total)
+      'Participants: '+count,
+      'Pricing status: '+level,
+      'Total price: '+euro(total)
     ];
-    if(earlyBird)items.push('Standard price per person: '+euro(normal),'Saving per person: '+euro(normal-per),'Total saving: '+euro((normal-per)*count));
-    return {d:d,count:count,per:per,total:total,level:level,arrangement:arrangement,items:items};
+    return {d:d,count:count,per:per,total:total,level:level,items:items};
   }
 
   function refreshEnquirySummary(){
@@ -2210,22 +2204,12 @@ p.lede:last-child{ margin-bottom:0; }
     sendError.classList.remove('visible');
     var details=selectionDetails();
     var submittedAt=new Date();
-    var timestamp=submittedAt.toLocaleString(undefined,{dateStyle:'long',timeStyle:'short'});
-    var message=document.getElementById('retreatMessage').value.trim();
-    var emailLines=[
-      'NAM YANG GREECE — NEW RETREAT ENQUIRY','',
-      'Name: '+document.getElementById('retreatName').value.trim(),
-      'Email: '+document.getElementById('retreatEmail').value.trim(),
-      '',
-      'RETREAT SELECTION'
-    ].concat(details.items);
-    if(message)emailLines.push('','Message:',message);
-    emailLines.push('','Submitted: '+timestamp,'Submission timestamp (ISO): '+submittedAt.toISOString());
+    var timestamp=submittedAt.toLocaleString('en-GB',{day:'numeric',month:'long',year:'numeric',hour:'2-digit',minute:'2-digit',hour12:false});
 
-    document.getElementById('retreatEmailSubject').value='Retreat enquiry — '+details.d.label;
+    document.getElementById('retreatEmailSubject').value='Retreat Enquiry — '+details.d.label;
     document.getElementById('retreatReplyTo').value=document.getElementById('retreatEmail').value.trim();
     document.getElementById('retreatSelectionDetails').value=details.items.join('\n');
-    document.getElementById('retreatSubmittedAt').value=timestamp+' (ISO: '+submittedAt.toISOString()+')';
+    document.getElementById('retreatSubmittedAt').value='Received: '+timestamp;
 
     submitButton.disabled=true;
     submitButton.textContent='Sending…';
