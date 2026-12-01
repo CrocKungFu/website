@@ -311,6 +311,57 @@ p.lede:last-child{ margin-bottom:0; }
   line-height: 1.7;
 }
 
+
+
+/* Upcoming retreat dates within the hero */
+.hero{min-height:100vh;}
+.hero-content{max-width:900px;padding-top:120px;padding-bottom:72px;}
+.hero-dates{margin-top:30px;max-width:780px;}
+.hero-dates>h2{
+  color:var(--gold-light);font-family:var(--font-label);font-size:.82rem;
+  font-weight:600;letter-spacing:.2em;text-transform:uppercase;margin-bottom:16px;
+}
+.hero-date-groups{display:grid;grid-template-columns:1fr 1fr;gap:34px;}
+.hero-date-group{min-width:0;}
+.hero-date-group+ .hero-date-group{border-left:1px solid rgba(251,186,58,.38);padding-left:30px;}
+.hero-date-group h3{
+  color:rgba(255,255,255,.72);font-family:var(--font-label);font-size:.76rem;
+  font-weight:600;letter-spacing:.14em;text-transform:uppercase;margin-bottom:11px;
+}
+.hero-date-list{display:flex;flex-wrap:wrap;gap:8px;}
+.hero-date-list a{
+  display:inline-block;border:1px solid rgba(255,255,255,.34);border-radius:2px;
+  padding:6px 10px;color:rgba(255,255,255,.94);font-size:.82rem;line-height:1.35;
+  transition:border-color .2s ease,color .2s ease,background .2s ease;
+}
+.hero-date-list a:hover,.hero-date-list a:focus-visible{
+  color:var(--gold-light);border-color:var(--gold);background:rgba(251,186,58,.08);
+  outline:none;
+}
+.hero-dates-cta{
+  display:inline-block;margin-top:19px;padding-bottom:4px;border-bottom:1px solid var(--gold);
+  color:var(--gold-light);font-family:var(--font-label);font-size:.82rem;
+  font-weight:600;letter-spacing:.14em;text-transform:uppercase;
+  transition:color .2s ease;
+}
+.hero-dates-cta:hover{color:var(--white);}
+.hero-dates-cta span{font-size:1rem;margin-left:5px;}
+@media(max-width:760px){
+  .hero-content{padding-top:120px;padding-bottom:58px;}
+  .hero-dates{margin-top:24px;}
+  .hero-date-groups{gap:20px;}
+  .hero-date-group+ .hero-date-group{padding-left:18px;}
+  .hero-date-list{gap:7px;}
+  .hero-date-list a{font-size:.76rem;padding:6px 8px;}
+}
+@media(max-width:560px){
+  .hero{min-height:100vh;align-items:flex-start;}
+  .hero-content{padding-top:112px;padding-bottom:44px;}
+  .hero-date-groups{grid-template-columns:1fr;gap:16px;}
+  .hero-date-group+ .hero-date-group{border-left:0;border-top:1px solid rgba(251,186,58,.32);padding:15px 0 0;}
+  .hero-date-group h3{margin-bottom:8px;}
+}
+
 /* =========================================================
    SECTION 2 — AVAILABLE RETREATS
    ========================================================= */
@@ -1500,6 +1551,30 @@ p.lede:last-child{ margin-bottom:0; }
     <div class="hero-content">
       <h1>Traditional Shaolin Kung Fu &amp; Chi Kung<br><span class="accent">Retreats in Corfu</span></h1>
       <p class="sub">Spend a week immersed in the Nam Yang tradition at Nam Yang Greece, through daily training, personal guidance, community and life on the island of Corfu. For complete beginners and experienced practitioners alike.</p>
+
+      <div class="hero-dates" aria-labelledby="heroDatesTitle">
+        <h2 id="heroDatesTitle">2027 RETREAT DATES</h2>
+        <div class="hero-date-groups">
+          <div class="hero-date-group">
+            <h3>One-week retreats</h3>
+            <div class="hero-date-list">
+              <a href="#retreatSelector" data-select-date="may-week">22–29 May 2027</a>
+              <a href="#retreatSelector" data-select-date="june-week">23–30 June 2027</a>
+              <a href="#retreatSelector" data-select-date="july-week">24–31 July 2027</a>
+              <a href="#retreatSelector" data-select-date="september-week">11–18 September 2027</a>
+            </div>
+          </div>
+          <div class="hero-date-group">
+            <h3>Two-week immersions</h3>
+            <div class="hero-date-list">
+              <a href="#retreatSelector" data-select-date="june-immersion">23 June–7 July 2027</a>
+              <a href="#retreatSelector" data-select-date="july-immersion">24 July–7 August 2027</a>
+              <a href="#retreatSelector" data-select-date="september-immersion">11–25 September 2027</a>
+            </div>
+          </div>
+        </div>
+        <a class="hero-dates-cta" href="#retreatSelector">Explore Retreats &amp; Pricing <span aria-hidden="true">↓</span></a>
+      </div>
     </div>
   </div>
 </section>
@@ -2312,6 +2387,25 @@ p.lede:last-child{ margin-bottom:0; }
       });
     });
   }
+})();
+</script>
+
+
+
+<script>
+(function(){
+  document.querySelectorAll('.hero-date-list a[data-select-date]').forEach(function(link){
+    link.addEventListener('click',function(){
+      var dateKey=link.getAttribute('data-select-date');
+      var selector=document.getElementById('retreatSelector');
+      var dateButton=selector && selector.querySelector('[data-date="'+dateKey+'"]');
+      if(!dateButton)return;
+      window.setTimeout(function(){
+        dateButton.click();
+        dateButton.focus({preventScroll:true});
+      },450);
+    });
+  });
 })();
 </script>
 
