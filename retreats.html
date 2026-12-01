@@ -1487,69 +1487,84 @@ p.lede:last-child{ margin-bottom:0; }
 .selector-occupancy-options{margin-top:0;}
 
 
-/* 2027 HERO — balanced two-column editorial composition */
-.hero{min-height:100vh;align-items:flex-start;}
+/* 2027 HERO — editorial two-column composition with full-width closing introduction */
+.hero{min-height:100vh;align-items:stretch;}
 .hero-content.hero-editorial-layout{
-  width:100%;max-width:none;
-  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);
-  gap:clamp(42px,6vw,88px);align-items:start;
-  padding-top:clamp(142px,17vh,190px);padding-bottom:64px;
+  width:100%;max-width:none;min-height:100vh;
+  display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);
+  column-gap:clamp(38px,5vw,72px);row-gap:0;
+  align-content:space-between;align-items:start;
+  padding-top:clamp(145px,17vh,190px);padding-bottom:clamp(48px,6vh,72px);
 }
-.hero-intro-column{max-width:590px;}
+.hero-intro-column{max-width:none;min-width:0;}
 .hero-intro-column h1{
-  max-width:620px;font-size:clamp(2.55rem,4.35vw,4.15rem);
-  line-height:1.08;margin-bottom:24px;
+  max-width:none;font-size:clamp(2.8rem,4.1vw,3.85rem);
+  line-height:1.12;margin:0;letter-spacing:-.025em;
 }
-.hero-intro-column h1 .accent{color:var(--white);}
-.hero-intro-column p.sub{max-width:540px;font-size:clamp(1rem,1.25vw,1.12rem);line-height:1.75;}
-.hero-dates-column{max-width:none;margin:0;padding-top:5px;}
+.hero-intro-column h1 .title-line{display:block;white-space:nowrap;}
+.hero-intro-column h1 .accent{color:var(--gold-light);}
+.hero-dates-column{max-width:none;min-width:0;margin:0;padding-top:5px;}
 .hero-dates-column>h2{
   color:var(--gold-light);font-family:var(--font-display);
-  font-size:clamp(1.75rem,2.7vw,2.45rem);font-weight:500;
-  letter-spacing:0;line-height:1.15;text-transform:none;margin-bottom:26px;
+  font-size:clamp(1.8rem,2.65vw,2.4rem);font-weight:500;
+  letter-spacing:0;line-height:1.15;text-transform:none;margin-bottom:25px;
 }
-.hero-dates-column .hero-date-groups{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,42px);}
-.hero-dates-column .hero-date-group+ .hero-date-group{border-left:1px solid rgba(251,186,58,.38);padding-left:clamp(18px,2.4vw,32px);}
+.hero-dates-column .hero-date-groups{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(18px,2.5vw,34px);}
+.hero-dates-column .hero-date-group+ .hero-date-group{border-left:1px solid rgba(251,186,58,.38);padding-left:clamp(16px,2vw,27px);}
 .hero-dates-column .hero-date-group h3{
-  color:var(--gold-light);font-size:.78rem;letter-spacing:.17em;
-  margin-bottom:15px;
+  color:var(--gold-light);font-size:.78rem;letter-spacing:.17em;margin-bottom:15px;
 }
 .hero-dates-column .hero-date-list{display:flex;flex-direction:column;align-items:flex-start;gap:13px;}
 .hero-dates-column .hero-date-list a{
   border:0;border-radius:0;padding:0;background:transparent;
-  color:rgba(255,255,255,.94);font-size:clamp(.83rem,1vw,.96rem);
+  color:rgba(255,255,255,.94);font-size:clamp(.82rem,.98vw,.94rem);
   line-height:1.45;white-space:nowrap;
 }
 .hero-dates-column .hero-date-list a:hover,.hero-dates-column .hero-date-list a:focus-visible{
   color:var(--gold-light);background:transparent;text-decoration:underline;
   text-decoration-color:rgba(251,186,58,.7);text-underline-offset:4px;
 }
-.hero-dates-column .hero-dates-cta{margin-top:30px;}
+.hero-dates-column .hero-dates-cta{
+  display:table;margin:29px 0 0 auto;text-align:right;
+}
+.hero-bottom-intro{
+  grid-column:1 / -1;align-self:end;
+  max-width:900px;margin:clamp(58px,10vh,112px) 0 0;
+  color:rgba(255,255,255,.88);font-size:clamp(1rem,1.25vw,1.12rem);
+  font-weight:300;line-height:1.75;text-align:left;
+}
 @media(max-width:900px){
-  .hero-content.hero-editorial-layout{gap:34px;grid-template-columns:minmax(0,1fr) minmax(0,1fr);}
-  .hero-dates-column .hero-date-groups{gap:18px;}
-  .hero-dates-column .hero-date-group+ .hero-date-group{padding-left:16px;}
-  .hero-dates-column .hero-date-list a{font-size:.8rem;white-space:normal;}
+  .hero-content.hero-editorial-layout{column-gap:30px;grid-template-columns:minmax(0,1fr) minmax(0,1fr);}
+  .hero-intro-column h1{font-size:clamp(2.45rem,4.2vw,3.2rem);}
+  .hero-dates-column .hero-date-groups{gap:16px;}
+  .hero-dates-column .hero-date-group+ .hero-date-group{padding-left:14px;}
+  .hero-dates-column .hero-date-list a{font-size:.78rem;white-space:normal;}
 }
 @media(max-width:760px){
-  .hero{min-height:100vh;align-items:flex-start;}
-  .hero-content.hero-editorial-layout{grid-template-columns:1fr;gap:32px;padding-top:116px;padding-bottom:48px;}
+  .hero{min-height:100vh;align-items:stretch;}
+  .hero-content.hero-editorial-layout{
+    min-height:100vh;grid-template-columns:1fr;gap:0;
+    align-content:start;padding-top:116px;padding-bottom:42px;
+  }
   .hero-intro-column{max-width:620px;}
-  .hero-intro-column h1{font-size:clamp(2.35rem,7vw,3.35rem);margin-bottom:16px;}
-  .hero-intro-column p.sub{font-size:.98rem;line-height:1.65;}
+  .hero-intro-column h1{font-size:clamp(2.2rem,7vw,3.1rem);line-height:1.1;margin-bottom:30px;}
   .hero-dates-column{padding-top:0;}
   .hero-dates-column>h2{font-size:1.8rem;margin-bottom:18px;}
   .hero-dates-column .hero-date-groups{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;}
   .hero-dates-column .hero-date-group+ .hero-date-group{border-left:1px solid rgba(251,186,58,.38);border-top:0;padding:0 0 0 18px;}
   .hero-dates-column .hero-date-list{gap:10px;}
-  .hero-dates-column .hero-date-list a{font-size:.82rem;}
-  .hero-dates-column .hero-dates-cta{margin-top:22px;}
+  .hero-dates-column .hero-date-list a{font-size:.82rem;white-space:normal;}
+  .hero-dates-column .hero-dates-cta{margin:22px 0 0 auto;}
+  .hero-bottom-intro{margin:42px 0 0;font-size:.96rem;line-height:1.65;}
 }
 @media(max-width:420px){
-  .hero-content.hero-editorial-layout{gap:26px;padding-top:108px;padding-bottom:38px;}
-  .hero-dates-column .hero-date-groups{grid-template-columns:1fr;gap:16px;}
+  .hero-content.hero-editorial-layout{padding-top:108px;padding-bottom:36px;}
+  .hero-intro-column h1{font-size:clamp(1.9rem,7.1vw,2.35rem);}
+  .hero-intro-column h1 .title-line{white-space:normal;}
+  .hero-dates-column .hero-date-groups{grid-template-columns:1fr;gap:15px;}
   .hero-dates-column .hero-date-group+ .hero-date-group{border-left:0;border-top:1px solid rgba(251,186,58,.32);padding:14px 0 0;}
   .hero-dates-column .hero-date-list{gap:8px;}
+  .hero-bottom-intro{margin-top:34px;}
 }
 </style>
 
@@ -1616,8 +1631,7 @@ p.lede:last-child{ margin-bottom:0; }
   <div class="container">
     <div class="hero-content hero-editorial-layout">
       <div class="hero-intro-column">
-        <h1>Traditional Shaolin<br><span class="accent">Kung Fu &amp; Chi Kung</span></h1>
-        <p class="sub">Train in the Nam Yang tradition through daily practice, personal guidance and shared life in the beautiful coastal village of Arillas, Corfu. Open to complete beginners and experienced practitioners alike.</p>
+        <h1><span class="title-line">Traditional Shaolin</span><span class="accent title-line">Kung Fu &amp; Chi Kung</span></h1>
       </div>
 
       <div class="hero-dates hero-dates-column" aria-labelledby="heroDatesTitle">
@@ -1643,6 +1657,8 @@ p.lede:last-child{ margin-bottom:0; }
         </div>
         <a class="hero-dates-cta" href="#retreatSelector">Explore Retreats &amp; Pricing <span aria-hidden="true">↓</span></a>
       </div>
+
+      <p class="sub hero-bottom-intro">Train in the Nam Yang tradition through daily practice and personal guidance in the beautiful coastal village of Arillas, Corfu. Open to complete beginners and experienced practitioners alike.</p>
     </div>
   </div>
 </section>
