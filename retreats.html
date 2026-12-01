@@ -1485,6 +1485,72 @@ p.lede:last-child{ margin-bottom:0; }
 .selector-occupancy{margin-top:30px;margin-bottom:8px;}
 .selector-occupancy-label{margin:0 0 15px;}
 .selector-occupancy-options{margin-top:0;}
+
+
+/* 2027 HERO — balanced two-column editorial composition */
+.hero{min-height:100vh;align-items:flex-start;}
+.hero-content.hero-editorial-layout{
+  width:100%;max-width:none;
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  gap:clamp(42px,6vw,88px);align-items:start;
+  padding-top:clamp(142px,17vh,190px);padding-bottom:64px;
+}
+.hero-intro-column{max-width:590px;}
+.hero-intro-column h1{
+  max-width:620px;font-size:clamp(2.55rem,4.35vw,4.15rem);
+  line-height:1.08;margin-bottom:24px;
+}
+.hero-intro-column h1 .accent{color:var(--white);}
+.hero-intro-column p.sub{max-width:540px;font-size:clamp(1rem,1.25vw,1.12rem);line-height:1.75;}
+.hero-dates-column{max-width:none;margin:0;padding-top:5px;}
+.hero-dates-column>h2{
+  color:var(--gold-light);font-family:var(--font-display);
+  font-size:clamp(1.75rem,2.7vw,2.45rem);font-weight:500;
+  letter-spacing:0;line-height:1.15;text-transform:none;margin-bottom:26px;
+}
+.hero-dates-column .hero-date-groups{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,42px);}
+.hero-dates-column .hero-date-group+ .hero-date-group{border-left:1px solid rgba(251,186,58,.38);padding-left:clamp(18px,2.4vw,32px);}
+.hero-dates-column .hero-date-group h3{
+  color:var(--gold-light);font-size:.78rem;letter-spacing:.17em;
+  margin-bottom:15px;
+}
+.hero-dates-column .hero-date-list{display:flex;flex-direction:column;align-items:flex-start;gap:13px;}
+.hero-dates-column .hero-date-list a{
+  border:0;border-radius:0;padding:0;background:transparent;
+  color:rgba(255,255,255,.94);font-size:clamp(.83rem,1vw,.96rem);
+  line-height:1.45;white-space:nowrap;
+}
+.hero-dates-column .hero-date-list a:hover,.hero-dates-column .hero-date-list a:focus-visible{
+  color:var(--gold-light);background:transparent;text-decoration:underline;
+  text-decoration-color:rgba(251,186,58,.7);text-underline-offset:4px;
+}
+.hero-dates-column .hero-dates-cta{margin-top:30px;}
+@media(max-width:900px){
+  .hero-content.hero-editorial-layout{gap:34px;grid-template-columns:minmax(0,1fr) minmax(0,1fr);}
+  .hero-dates-column .hero-date-groups{gap:18px;}
+  .hero-dates-column .hero-date-group+ .hero-date-group{padding-left:16px;}
+  .hero-dates-column .hero-date-list a{font-size:.8rem;white-space:normal;}
+}
+@media(max-width:760px){
+  .hero{min-height:100vh;align-items:flex-start;}
+  .hero-content.hero-editorial-layout{grid-template-columns:1fr;gap:32px;padding-top:116px;padding-bottom:48px;}
+  .hero-intro-column{max-width:620px;}
+  .hero-intro-column h1{font-size:clamp(2.35rem,7vw,3.35rem);margin-bottom:16px;}
+  .hero-intro-column p.sub{font-size:.98rem;line-height:1.65;}
+  .hero-dates-column{padding-top:0;}
+  .hero-dates-column>h2{font-size:1.8rem;margin-bottom:18px;}
+  .hero-dates-column .hero-date-groups{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;}
+  .hero-dates-column .hero-date-group+ .hero-date-group{border-left:1px solid rgba(251,186,58,.38);border-top:0;padding:0 0 0 18px;}
+  .hero-dates-column .hero-date-list{gap:10px;}
+  .hero-dates-column .hero-date-list a{font-size:.82rem;}
+  .hero-dates-column .hero-dates-cta{margin-top:22px;}
+}
+@media(max-width:420px){
+  .hero-content.hero-editorial-layout{gap:26px;padding-top:108px;padding-bottom:38px;}
+  .hero-dates-column .hero-date-groups{grid-template-columns:1fr;gap:16px;}
+  .hero-dates-column .hero-date-group+ .hero-date-group{border-left:0;border-top:1px solid rgba(251,186,58,.32);padding:14px 0 0;}
+  .hero-dates-column .hero-date-list{gap:8px;}
+}
 </style>
 
 <!-- Google tag (gtag.js) -->
@@ -1548,15 +1614,17 @@ p.lede:last-child{ margin-bottom:0; }
     <img src="images/Retreats-Section%201.webp" alt="Students training in traditional Shaolin Kung Fu on the beach in Corfu" loading="eager">
   </div>
   <div class="container">
-    <div class="hero-content">
-      <h1>Traditional Shaolin Kung Fu &amp; Chi Kung<br><span class="accent">Retreats in Corfu</span></h1>
-      <p class="sub">Spend a week immersed in the Nam Yang tradition at Nam Yang Greece, through daily training, personal guidance, community and life on the island of Corfu. For complete beginners and experienced practitioners alike.</p>
+    <div class="hero-content hero-editorial-layout">
+      <div class="hero-intro-column">
+        <h1>Traditional Shaolin<br><span class="accent">Kung Fu &amp; Chi Kung</span></h1>
+        <p class="sub">Train in the Nam Yang tradition through daily practice, personal guidance and shared life in the beautiful coastal village of Arillas, Corfu. Open to complete beginners and experienced practitioners alike.</p>
+      </div>
 
-      <div class="hero-dates" aria-labelledby="heroDatesTitle">
-        <h2 id="heroDatesTitle">2027 RETREAT DATES</h2>
+      <div class="hero-dates hero-dates-column" aria-labelledby="heroDatesTitle">
+        <h2 id="heroDatesTitle">2027 Retreats in Corfu</h2>
         <div class="hero-date-groups">
           <div class="hero-date-group">
-            <h3>One-week retreats</h3>
+            <h3>One Week</h3>
             <div class="hero-date-list">
               <a href="#retreatSelector" data-select-date="may-week">22–29 May 2027</a>
               <a href="#retreatSelector" data-select-date="june-week">23–30 June 2027</a>
@@ -1565,7 +1633,7 @@ p.lede:last-child{ margin-bottom:0; }
             </div>
           </div>
           <div class="hero-date-group">
-            <h3>Two-week immersions</h3>
+            <h3>Two Weeks</h3>
             <div class="hero-date-list">
               <a href="#retreatSelector" data-select-date="june-immersion">23 June–7 July 2027</a>
               <a href="#retreatSelector" data-select-date="july-immersion">24 July–7 August 2027</a>
