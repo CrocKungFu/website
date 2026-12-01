@@ -1638,6 +1638,29 @@ p.lede:last-child{ margin-bottom:0; }
 
   gtag('config', 'G-3X42GYQR5D');
 </script>
+
+/* =========================================================
+   RETREATS PAGE — SUBTLE SECTION ENTRANCE REVEALS
+   Applied only to the four requested sections. Elements remain
+   visible by default; the hidden start state is enabled by JS only.
+   ========================================================= */
+html.retreat-reveal-enabled .retreat-scroll-reveal{
+  opacity:0;
+  transform:translateY(18px);
+  transition:opacity 700ms cubic-bezier(.22,1,.36,1),
+             transform 700ms cubic-bezier(.22,1,.36,1);
+  transition-delay:var(--retreat-reveal-delay, 0ms);
+}
+html.retreat-reveal-enabled .retreat-scroll-reveal.is-revealed{
+  opacity:1;
+  transform:translateY(0);
+}
+@media (prefers-reduced-motion: reduce){
+  html.retreat-reveal-enabled .retreat-scroll-reveal{
+    opacity:1 !important; transform:none !important; transition:none !important;
+  }
+}
+
 </head>
 <body>
 
@@ -2554,5 +2577,61 @@ p.lede:last-child{ margin-bottom:0; }
 })();
 </script>
 
+
+<script>
+(function(){
+  // Progressive enhancement: without JS, IntersectionObserver, or when
+  // reduced motion is requested, all section content stays visible.
+  if (!('IntersectionObserver' in window) ||
+      (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
+
+  var groups = [
+    { selector: '.format-section', items: [
+      ['.format-header h2', 0], ['.format-header p', 110],
+      ['.format-column:nth-child(1)', 220], ['.format-column:nth-child(2)', 350]
+    ]},
+    { selector: '.accommodation-section', items: [
+      ['> .container > .section-heading', 0], ['> .container > .accommodation-intro', 100],
+      ['.stay-card:nth-child(1)', 190], ['.stay-card:nth-child(2)', 320],
+      ['.stay-card:nth-child(3)', 450], ['.stay-facilities', 560],
+      ['.cottage-presentation', 650], ['.stay-closing', 760]
+    ]},
+    { selector: '.food-section', items: [
+      ['.section-heading', 0], ['.food-intro', 110],
+      ['.food-gallery', 220], ['.food-kitchen', 340]
+    ]},
+    { selector: '.retreat-selector', items: [
+      ['.selector-heading', 0], ['.selector-lede', 110],
+      ['.selector-step:nth-of-type(1)', 220], ['.selector-step:nth-of-type(2)', 320],
+      ['.selector-step:nth-of-type(3)', 420]
+    ]}
+  ];
+
+  var targets = [];
+  groups.forEach(function(group){
+    var section = document.querySelector(group.selector);
+    if (!section) return;
+    group.items.forEach(function(item){
+      var el;
+      try { el = section.querySelector(item[0]); } catch(e) { return; }
+      if (!el) return;
+      el.classList.add('retreat-scroll-reveal');
+      el.style.setProperty('--retreat-reveal-delay', item[1] + 'ms');
+      targets.push(el);
+    });
+  });
+
+  if (!targets.length) return;
+  document.documentElement.classList.add('retreat-reveal-enabled');
+  var observer = new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add('is-revealed');
+      observer.unobserve(entry.target);
+    });
+  }, { threshold: 0.08, rootMargin: '0px 0px -35px 0px' });
+  targets.forEach(function(el){ observer.observe(el); });
+})();
+</script>
 </body>
 </html>
