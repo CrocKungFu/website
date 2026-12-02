@@ -329,14 +329,10 @@ p.lede:last-child{ margin-bottom:0; }
   font-weight:600;letter-spacing:.14em;text-transform:uppercase;margin-bottom:11px;
 }
 .hero-date-list{display:flex;flex-wrap:wrap;gap:8px;}
-.hero-date-list a{
-  display:inline-block;border:1px solid rgba(255,255,255,.34);border-radius:2px;
-  padding:6px 10px;color:rgba(255,255,255,.94);font-size:.82rem;line-height:1.35;
-  transition:border-color .2s ease,color .2s ease,background .2s ease;
-}
-.hero-date-list a:hover,.hero-date-list a:focus-visible{
-  color:var(--gold-light);border-color:var(--gold);background:rgba(251,186,58,.08);
-  outline:none;
+.hero-date-list span{
+  display:inline-block;border:0;border-radius:0;padding:0;
+  color:rgba(255,255,255,.94);font-size:.82rem;line-height:1.35;
+  cursor:default;user-select:text;
 }
 .hero-dates-cta{
   display:inline-block;margin-top:19px;padding-bottom:4px;border-bottom:1px solid var(--gold);
@@ -352,7 +348,7 @@ p.lede:last-child{ margin-bottom:0; }
   .hero-date-groups{gap:20px;}
   .hero-date-group+ .hero-date-group{padding-left:18px;}
   .hero-date-list{gap:7px;}
-  .hero-date-list a{font-size:.76rem;padding:6px 8px;}
+  .hero-date-list span{font-size:.76rem;padding:6px 8px;}
 }
 @media(max-width:560px){
   .hero{min-height:100vh;align-items:flex-start;}
@@ -1499,7 +1495,7 @@ p.lede:last-child{ margin-bottom:0; }
   align-content:space-between;align-items:start;
   padding-top:clamp(145px,17vh,190px);padding-bottom:clamp(48px,6vh,72px);
 }
-.hero-intro-column{max-width:none;min-width:0;}
+.hero-intro-column{max-width:none;min-width:0;align-self:start;margin-top:0;}
 .hero-intro-column h1{
   max-width:none;font-size:clamp(3.1rem,4.5vw,4.22rem);
   line-height:1.12;margin:0;letter-spacing:-.025em;
@@ -1508,7 +1504,7 @@ p.lede:last-child{ margin-bottom:0; }
 .hero-intro-column h1 .title-small{font-size:.76em;line-height:1.12;}
 .hero-intro-column h1 .title-large{font-size:1.22em;line-height:1.02;}
 .hero-intro-column h1 .accent{color:var(--gold-light);}
-.hero-dates-column{max-width:none;min-width:0;margin:0;padding-top:0;}
+.hero-dates-column{max-width:none;min-width:0;margin:0;padding-top:0;align-self:start;}
 .hero-dates-column>h2{
   color:var(--gold-light);font-family:var(--font-display);
   font-size:clamp(1.8rem,2.65vw,2.4rem);font-weight:500;
@@ -1520,14 +1516,10 @@ p.lede:last-child{ margin-bottom:0; }
   color:var(--gold-light);font-size:.78rem;letter-spacing:.17em;margin-bottom:15px;
 }
 .hero-dates-column .hero-date-list{display:flex;flex-direction:column;align-items:flex-start;gap:13px;}
-.hero-dates-column .hero-date-list a{
-  border:0;border-radius:0;padding:0;background:transparent;
+.hero-dates-column .hero-date-list span{
+  display:block;border:0;border-radius:0;padding:0;background:transparent;
   color:rgba(255,255,255,.94);font-size:clamp(.82rem,.98vw,.94rem);
-  line-height:1.45;white-space:nowrap;
-}
-.hero-dates-column .hero-date-list a:hover,.hero-dates-column .hero-date-list a:focus-visible{
-  color:var(--gold-light);background:transparent;text-decoration:underline;
-  text-decoration-color:rgba(251,186,58,.7);text-underline-offset:4px;
+  line-height:1.45;white-space:nowrap;cursor:default;
 }
 .hero-dates-column .hero-dates-cta{
   display:table;margin:22px 0 0 auto;text-align:right;
@@ -1543,7 +1535,7 @@ p.lede:last-child{ margin-bottom:0; }
   .hero-intro-column h1{font-size:clamp(2.69rem,4.66vw,3.52rem);}
   .hero-dates-column .hero-date-groups{gap:16px;}
   .hero-dates-column .hero-date-group+ .hero-date-group{padding-left:14px;}
-  .hero-dates-column .hero-date-list a{font-size:.78rem;white-space:normal;}
+  .hero-dates-column .hero-date-list span{font-size:.78rem;white-space:normal;}
 }
 @media(max-width:760px){
   .hero{min-height:100vh;align-items:stretch;}
@@ -1558,7 +1550,7 @@ p.lede:last-child{ margin-bottom:0; }
   .hero-dates-column .hero-date-groups{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;}
   .hero-dates-column .hero-date-group+ .hero-date-group{border-left:1px solid rgba(251,186,58,.38);border-top:0;padding:0 0 0 18px;}
   .hero-dates-column .hero-date-list{gap:10px;}
-  .hero-dates-column .hero-date-list a{font-size:.82rem;white-space:normal;}
+  .hero-dates-column .hero-date-list span{font-size:.82rem;white-space:normal;}
   .hero-dates-column .hero-dates-cta{margin:22px 0 0 auto;}
   .hero-bottom-intro{margin:42px 0 0;font-size:.96rem;line-height:1.65;}
 }
@@ -1607,7 +1599,7 @@ p.lede:last-child{ margin-bottom:0; }
   }
   .hero-dates-column .hero-date-group h3{margin-bottom:8px;}
   .hero-dates-column .hero-date-list{gap:7px;}
-  .hero-dates-column .hero-date-list a{line-height:1.4;}
+  .hero-dates-column .hero-date-list span{line-height:1.4;}
   .hero-dates-column .hero-dates-cta{margin:13px 0 0 auto;}
   .hero p.sub.hero-bottom-intro{
     margin:22px 0 0;
@@ -1729,18 +1721,18 @@ html.retreat-reveal-enabled .retreat-scroll-reveal.is-revealed{
           <div class="hero-date-group">
             <h3>One Week</h3>
             <div class="hero-date-list">
-              <a href="#retreat-selector" data-select-date="may-week">22–29 May 2027</a>
-              <a href="#retreat-selector" data-select-date="june-week">23–30 June 2027</a>
-              <a href="#retreat-selector" data-select-date="july-week">24–31 July 2027</a>
-              <a href="#retreat-selector" data-select-date="september-week">11–18 September 2027</a>
+              <span>22–29 May 2027</span>
+              <span>23–30 June 2027</span>
+              <span>24–31 July 2027</span>
+              <span>11–18 September 2027</span>
             </div>
           </div>
           <div class="hero-date-group">
             <h3>Two Weeks</h3>
             <div class="hero-date-list">
-              <a href="#retreat-selector" data-select-date="june-immersion">23 June–7 July 2027</a>
-              <a href="#retreat-selector" data-select-date="july-immersion">24 July–7 August 2027</a>
-              <a href="#retreat-selector" data-select-date="september-immersion">11–25 September 2027</a>
+              <span>23 June–7 July 2027</span>
+              <span>24 July–7 August 2027</span>
+              <span>11–25 September 2027</span>
             </div>
           </div>
         </div>
@@ -1809,28 +1801,28 @@ html.retreat-reveal-enabled .retreat-scroll-reveal.is-revealed{
   <div class="container">
     <div class="section-intro centered">
       <h2 class="section-heading">Train &bull; Recharge &bull; Connect</h2>
-      <p class="lede">More than a training camp and more than a holiday, our retreats combine traditional practice, time to recharge and a welcoming community in the unique setting of Corfu.</p>
+      <p class="lede">Each day balances focused practice with time to enjoy the island and share the experience with others.</p>
     </div>
     <div class="pillars-grid">
       <div class="pillar-card">
         <img class="pillar-card-img" src="images/Retreats-Section%203%20Train.webp" alt="Students training in traditional Shaolin Kung Fu">
         <div class="pillar-card-body">
           <h3>Train</h3>
-          <p>Develop strength, coordination, awareness and confidence through Traditional Shaolin Kung Fu, Chi Kung and partner practice taught in the Nam Yang tradition.</p>
+          <p>Build strength, coordination and body awareness through Traditional Shaolin Kung Fu, Chi Kung and partner practice rooted in the Nam Yang tradition.</p>
         </div>
       </div>
       <div class="pillar-card">
         <img class="pillar-card-img" src="images/Retreats-Section%203%20Recharge.webp" alt="Time to relax and recharge in Arillas, Corfu">
         <div class="pillar-card-body">
           <h3>Recharge</h3>
-          <p>Enjoy time between sessions to relax, swim, explore Arillas or simply slow down and enjoy a different pace of life.</p>
+          <p>Between sessions, take a swim, explore Arillas or simply rest. The schedule leaves room to enjoy Corfu at your own pace.</p>
         </div>
       </div>
       <div class="pillar-card">
         <img class="pillar-card-img" src="images/Retreats-Section%203%20Connect.webp" alt="Students sharing tea and conversation during the retreat">
         <div class="pillar-card-body">
           <h3>Connect</h3>
-          <p>Shared meals, conversations and training create friendships that often continue long after the retreat has ended.</p>
+          <p>Shared meals and unhurried moments together make it easy to get to know the people around you, both inside and outside the training space.</p>
         </div>
       </div>
     </div>
@@ -1846,23 +1838,23 @@ html.retreat-reveal-enabled .retreat-scroll-reveal.is-revealed{
       </div>
       <div class="why-text">
         <h2 class="section-heading">Why This Retreat?</h2>
-        <p class="why-intro">More than a holiday. More than a training camp.</p>
+        <p class="why-intro">A traditional system of training, taught personally and in a setting that allows you to fully engage with the practice.</p>
         <ul class="pillars-list">
           <li>
             <h4>Traditional Training</h4>
-            <p>Authentic Shaolin Kung Fu and Chi Kung taught within the Nam Yang tradition through daily practice, partner work and guided instruction.</p>
+            <p>Explore the Nam Yang system through structured daily practice, including traditional forms, Chi Kung and partner exercises.</p>
           </li>
           <li>
             <h4>Personal Guidance</h4>
-            <p>Small group training allows for individual support and progression, whether you are a complete beginner or an experienced practitioner.</p>
+            <p>Training in a small group allows Thomas to adapt instruction, answer questions and support each participant's individual progress.</p>
           </li>
           <li>
             <h4>Meaningful Community</h4>
-            <p>Shared training, meals and experiences create genuine connections and friendships that often continue long after the retreat has ended.</p>
+            <p>Small groups create an atmosphere where people learn from one another, exchange experiences and develop a sense of belonging, regardless of their background.</p>
           </li>
           <li>
             <h4>Sustainable Pace</h4>
-            <p>Time to train, rest and absorb the experience without rushing, creating a balanced retreat that supports both growth and recovery.</p>
+            <p>A balanced schedule gives you time to practise, rest and absorb what you're learning, without rushing from one activity to the next.</p>
           </li>
         </ul>
       </div>
@@ -2569,22 +2561,7 @@ html.retreat-reveal-enabled .retreat-scroll-reveal.is-revealed{
 
 
 
-<script>
-(function(){
-  document.querySelectorAll('.hero-date-list a[data-select-date]').forEach(function(link){
-    link.addEventListener('click',function(){
-      var dateKey=link.getAttribute('data-select-date');
-      var selector=document.getElementById('retreat-selector');
-      var dateButton=selector && selector.querySelector('[data-date="'+dateKey+'"]');
-      if(!dateButton)return;
-      window.setTimeout(function(){
-        dateButton.click();
-        dateButton.focus({preventScroll:true});
-      },450);
-    });
-  });
-})();
-</script>
+
 
 
 <script>
@@ -2644,4 +2621,3 @@ html.retreat-reveal-enabled .retreat-scroll-reveal.is-revealed{
 </script>
 </body>
 </html>
-
