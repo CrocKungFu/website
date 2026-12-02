@@ -1368,6 +1368,9 @@ p.lede:last-child{ margin-bottom:0; }
   .format-list{ font-size: .94rem; }
 }
 
+.format-cta{margin:44px 0 8px;text-align:center;}
+.format-cta .btn{display:inline-block;}
+
 /* =========================================================
    RESPONSIVE
    ========================================================= */
@@ -1408,7 +1411,7 @@ p.lede:last-child{ margin-bottom:0; }
 /* =========================================================
    2027 INTERACTIVE RETREAT SELECTOR
    ========================================================= */
-.retreat-selector{background:var(--charcoal);color:rgba(255,255,255,.86);padding:clamp(72px,8vw,108px) 0;}
+.retreat-selector{background:var(--charcoal);color:rgba(255,255,255,.86);padding:clamp(72px,8vw,108px) 0;scroll-margin-top:110px;}
 .retreat-selector .selector-heading{color:var(--gold);font-size:clamp(2rem,3.3vw,2.7rem);margin-bottom:12px;}
 .retreat-selector .selector-lede{max-width:760px;color:rgba(255,255,255,.76);margin-bottom:42px;font-size:1rem;}
 .selector-step{padding:30px 0;border-top:1px solid rgba(255,255,255,.16);}
@@ -1726,22 +1729,22 @@ html.retreat-reveal-enabled .retreat-scroll-reveal.is-revealed{
           <div class="hero-date-group">
             <h3>One Week</h3>
             <div class="hero-date-list">
-              <a href="#retreatSelector" data-select-date="may-week">22–29 May 2027</a>
-              <a href="#retreatSelector" data-select-date="june-week">23–30 June 2027</a>
-              <a href="#retreatSelector" data-select-date="july-week">24–31 July 2027</a>
-              <a href="#retreatSelector" data-select-date="september-week">11–18 September 2027</a>
+              <a href="#retreat-selector" data-select-date="may-week">22–29 May 2027</a>
+              <a href="#retreat-selector" data-select-date="june-week">23–30 June 2027</a>
+              <a href="#retreat-selector" data-select-date="july-week">24–31 July 2027</a>
+              <a href="#retreat-selector" data-select-date="september-week">11–18 September 2027</a>
             </div>
           </div>
           <div class="hero-date-group">
             <h3>Two Weeks</h3>
             <div class="hero-date-list">
-              <a href="#retreatSelector" data-select-date="june-immersion">23 June–7 July 2027</a>
-              <a href="#retreatSelector" data-select-date="july-immersion">24 July–7 August 2027</a>
-              <a href="#retreatSelector" data-select-date="september-immersion">11–25 September 2027</a>
+              <a href="#retreat-selector" data-select-date="june-immersion">23 June–7 July 2027</a>
+              <a href="#retreat-selector" data-select-date="july-immersion">24 July–7 August 2027</a>
+              <a href="#retreat-selector" data-select-date="september-immersion">11–25 September 2027</a>
             </div>
           </div>
         </div>
-        <a class="hero-dates-cta" href="#retreatSelector">Explore Retreats &amp; Pricing <span aria-hidden="true">↓</span></a>
+        <a class="hero-dates-cta" href="#retreat-selector">Explore Retreats &amp; Pricing <span aria-hidden="true">↓</span></a>
       </div>
 
       <p class="sub hero-bottom-intro">Train in the Nam Yang tradition through daily practice and personal guidance in the beautiful coastal village of Arillas, Corfu. Open to complete beginners and experienced practitioners alike.</p>
@@ -1792,6 +1795,10 @@ html.retreat-reveal-enabled .retreat-scroll-reveal.is-revealed{
 
           <p class="format-closing">An opportunity to deepen your understanding and experience the Nam Yang tradition more fully.</p>
         </article>
+      </div>
+
+      <div class="format-cta">
+        <a class="btn" href="#retreat-selector">EXPLORE DATES &amp; PRICING ↓</a>
       </div>
     </div>
   </div>
@@ -2124,7 +2131,7 @@ html.retreat-reveal-enabled .retreat-scroll-reveal.is-revealed{
 
 
 <!-- ===================== 2027 INTERACTIVE RETREAT SELECTOR ===================== -->
-<section class="retreat-selector" id="retreatSelector" aria-labelledby="selectorTitle">
+<section class="retreat-selector" id="retreat-selector" aria-labelledby="selectorTitle">
   <div class="container">
     <h2 class="selector-heading" id="selectorTitle">Choose Your Retreat</h2>
     <p class="selector-lede">Choose the retreat period that suits you. Whether you join us for one week or two, you'll experience the same authentic training at Nam Yang Greece and personal guidance.</p>
@@ -2320,7 +2327,7 @@ html.retreat-reveal-enabled .retreat-scroll-reveal.is-revealed{
 
 <script>
 (function(){
-  var root=document.getElementById('retreatSelector'); if(!root) return;
+  var root=document.getElementById('retreat-selector'); if(!root) return;
   var dates={
     'may-week':{label:'22–29 May 2027',duration:'One week',season:'cool',cottage:true},
     'june-week':{label:'23–30 June 2027',duration:'One week',season:'peak',cottage:true},
@@ -2567,7 +2574,7 @@ html.retreat-reveal-enabled .retreat-scroll-reveal.is-revealed{
   document.querySelectorAll('.hero-date-list a[data-select-date]').forEach(function(link){
     link.addEventListener('click',function(){
       var dateKey=link.getAttribute('data-select-date');
-      var selector=document.getElementById('retreatSelector');
+      var selector=document.getElementById('retreat-selector');
       var dateButton=selector && selector.querySelector('[data-date="'+dateKey+'"]');
       if(!dateButton)return;
       window.setTimeout(function(){
