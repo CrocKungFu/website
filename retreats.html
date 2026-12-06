@@ -2158,13 +2158,13 @@ html.retreat-reveal-enabled .retreat-scroll-reveal.is-revealed{
           <button type="button" class="selector-option" data-accommodation="greenhouse">Green House</button>
         </div>
         <div class="selector-accommodation-group" data-accommodation-group="cottage">
-          <button type="button" class="selector-option" data-accommodation="cottage">Cottage</button>
+          <button type="button" class="selector-option" data-accommodation="cottage">Cottage (Shared House)</button>
         </div>
         <div class="selector-accommodation-group" data-accommodation-group="own">
           <button type="button" class="selector-option" data-accommodation="own">Own Accommodation</button>
         </div>
       </div>
-      <p class="selector-note" id="cottageNote" aria-live="polite" hidden></p>
+      <p class="selector-note" id="cottageNote" aria-live="polite" hidden>Cottage accommodation offers private bedrooms within a shared house. The kitchen and bathroom facilities are shared with other retreat participants.</p>
       <div class="selector-occupancy" id="occupancyOptions" hidden>
         <p class="selector-occupancy-label">Choose your arrangement</p>
         <div class="selector-options selector-occupancy-options">
@@ -2339,7 +2339,7 @@ html.retreat-reveal-enabled .retreat-scroll-reveal.is-revealed{
     week:{cool:[105,130],peak:[130,155]},
     two:{cool:[210,255],peak:[255,305]}
   };
-  var configNames={camping:'Camping',caravan:'Caravan',greenhouse:'Green House',cottage:'Cottage',own:'Own Accommodation'};
+  var configNames={camping:'Camping',caravan:'Caravan',greenhouse:'Green House',cottage:'Cottage (Shared House)',own:'Own Accommodation'};
   var selectedDate=null,selectedConfig=null,participantCount=0;
   var priceMain=document.getElementById('priceMain'),standard=document.getElementById('standardPrice'),saving=document.getElementById('savingText'),kicker=document.getElementById('priceKicker'),summary=document.getElementById('selectionSummary'),deadline=document.getElementById('deadlineText'),enquiry=document.getElementById('enquiryPanel'),error=document.getElementById('selectorError'),occupancyBox=document.getElementById('occupancyOptions');
   var today=new Date(); today.setHours(0,0,0,0); var deadlineDate=new Date(2026,11,31); var earlyBird=today<=deadlineDate;
@@ -2350,6 +2350,7 @@ html.retreat-reveal-enabled .retreat-scroll-reveal.is-revealed{
     root.querySelectorAll('.selector-accommodation-group').forEach(function(g){g.classList.toggle('active',g.contains(button));});
     occupancyBox.hidden=(config==='camping'||config==='own');
     document.getElementById('cottageSharingNote').hidden=(config!=='cottage');
+    document.getElementById('cottageNote').hidden=(config!=='cottage');
     if(config==='camping'||config==='own') participantCount=1;
     else { participantCount=0; root.querySelectorAll('[data-occupancy]').forEach(function(b){b.classList.remove('is-selected');}); }
     update();
@@ -2362,9 +2363,8 @@ html.retreat-reveal-enabled .retreat-scroll-reveal.is-revealed{
     if(config==='camping') return base+campingCosts[duration][date.season][levelIndex];
     var nightly=accommodationRates[date.season][config][levelIndex];
     var unitCost=nightly*nights;
-    // Cottage single travelers are enquiring for a place in a shared cottage,
-    // so the established two-person shared rate continues to apply.
-    if(config==='cottage') return base+unitCost/2;
+    // For Cottage, only the accommodation component is shared between two people.
+    // A single traveler pays the full room cost; a couple splits it equally.
     return base+(occupancy===2?unitCost/2:unitCost);
   }
   function update(){
@@ -2372,7 +2372,7 @@ html.retreat-reveal-enabled .retreat-scroll-reveal.is-revealed{
     var cottageButton=root.querySelector('[data-accommodation="cottage"]');
     var cottageDisabled=!!date&&!date.cottage;
     cottageButton.disabled=cottageDisabled;
-    document.getElementById('cottageNote').hidden=true;
+    document.getElementById('cottageNote').hidden=(selectedConfig!=='cottage');
     if(cottageDisabled&&selectedConfig==='cottage'){selectedConfig=null;participantCount=0;occupancyBox.hidden=true;document.getElementById('cottageSharingNote').hidden=true;root.querySelectorAll('[data-accommodation],[data-config],[data-occupancy]').forEach(function(b){b.classList.remove('is-selected');});}
     if(!date||!selectedConfig||(occupancyBox.hidden===false&&!participantCount)){
       priceMain.textContent='—';standard.textContent='';saving.textContent='';kicker.textContent=!date?'Select your dates and accommodation':(!selectedConfig?'Select your accommodation':'Choose your arrangement');
