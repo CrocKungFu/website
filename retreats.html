@@ -2343,6 +2343,29 @@ html.retreat-reveal-enabled .retreat-scroll-reveal.is-revealed{
   var selectedDate=null,selectedConfig=null,participantCount=0;
   var priceMain=document.getElementById('priceMain'),standard=document.getElementById('standardPrice'),saving=document.getElementById('savingText'),kicker=document.getElementById('priceKicker'),summary=document.getElementById('selectionSummary'),deadline=document.getElementById('deadlineText'),enquiry=document.getElementById('enquiryPanel'),error=document.getElementById('selectorError'),occupancyBox=document.getElementById('occupancyOptions');
   var today=new Date(); today.setHours(0,0,0,0); var deadlineDate=new Date(2026,11,31); var earlyBird=today<=deadlineDate;
+  // GA4 interaction tracking: reuse the existing site-wide gtag installation.
+  function trackRetreatEvent(name,params){
+    if(typeof window.gtag==='function') window.gtag('event',name,params||{});
+  }
+  function durationValue(date){return date.duration.indexOf('Two')===0?'two_week':'one_week';}
+  function accommodationValue(config){
+    return ({camping:'camping',caravan:'caravan',greenhouse:'green_house',cottage:'cottage',own:'own_accommodation'})[config]||'unknown';
+  }
+  function arrangementValue(){return participantCount===2?'couple_sharing':'single_traveller';}
+  function currentSelectionParams(){
+    var date=selectedDate?dates[selectedDate]:null;
+    if(!date||!selectedConfig)return {};
+    return {
+      retreat_duration:durationValue(date),
+      retreat_dates:date.label,
+      retreat_year:2027,
+      accommodation_type:accommodationValue(selectedConfig),
+      arrangement_type:arrangementValue(),
+      retreat_price:packagePrice(date,selectedConfig,participantCount,earlyBird?0:1),
+      pricing_level:earlyBird?'early_bird':'standard'
+    };
+  }
+  var lastTrackedDate=null,lastTrackedAccommodation=null,lastTrackedArrangement=null,leadEventSent=false;
   function euro(n){return new Intl.NumberFormat('en-IE',{style:'currency',currency:'EUR',maximumFractionDigits:Number.isInteger(n)?0:2}).format(n);}
   function setSelected(button,selector){root.querySelectorAll(selector).forEach(function(b){b.classList.toggle('is-selected',b===button);});}
   function setConfig(config,button){
@@ -2397,10 +2420,37 @@ html.retreat-reveal-enabled .retreat-scroll-reveal.is-revealed{
     enquiry.classList.add('is-open');
     refreshEnquirySummary();
   }
-  root.querySelectorAll('[data-date]').forEach(function(b){b.addEventListener('click',function(){selectedDate=b.dataset.date;setSelected(b,'[data-date]');update();});});
-  root.querySelectorAll('[data-config]').forEach(function(b){b.addEventListener('click',function(){if(!b.disabled)setConfig(b.dataset.config,b);});});
-  root.querySelectorAll('[data-accommodation]').forEach(function(b){b.addEventListener('click',function(){if(!b.disabled)setConfig(b.dataset.accommodation,b);});});
-  root.querySelectorAll('[data-occupancy]').forEach(function(b){b.addEventListener('click',function(){participantCount=Number(b.dataset.occupancy);setSelected(b,'[data-occupancy]');update();});});
+  root.querySelectorAll('[data-date]').forEach(function(b){b.addEventListener('click',function(){
+    var nextDate=b.dataset.date;
+    selectedDate=nextDate;setSelected(b,'[data-date]');update();
+    if(nextDate!==lastTrackedDate){
+      lastTrackedDate=nextDate;
+      var date=dates[nextDate];
+      trackRetreatEvent('retreat_date_selected',{
+        retreat_duration:durationValue(date),retreat_dates:date.label,retreat_year:2027
+      });
+    }
+  });});
+  function chooseAccommodation(button,config){
+    if(button.disabled)return;
+    var changed=config!==lastTrackedAccommodation;
+    setConfig(config,button);
+    if(changed){
+      lastTrackedAccommodation=config;
+      trackRetreatEvent('retreat_accommodation_selected',{accommodation_type:accommodationValue(config)});
+    }
+    lastTrackedArrangement=null;
+  }
+  root.querySelectorAll('[data-config]').forEach(function(b){b.addEventListener('click',function(){chooseAccommodation(b,b.dataset.config);});});
+  root.querySelectorAll('[data-accommodation]').forEach(function(b){b.addEventListener('click',function(){chooseAccommodation(b,b.dataset.accommodation);});});
+  root.querySelectorAll('[data-occupancy]').forEach(function(b){b.addEventListener('click',function(){
+    var nextCount=Number(b.dataset.occupancy),changed=nextCount!==participantCount;
+    participantCount=nextCount;setSelected(b,'[data-occupancy]');update();
+    if(changed&&nextCount!==lastTrackedArrangement){
+      lastTrackedArrangement=nextCount;
+      trackRetreatEvent('retreat_arrangement_selected',{arrangement_type:arrangementValue()});
+    }
+  });});
   var enquiryForm=document.getElementById('retreatEnquiryForm');
   var submitButton=document.getElementById('retreatSubmitButton');
   var successPanel=document.getElementById('retreatFormSuccess');
@@ -2470,6 +2520,12 @@ html.retreat-reveal-enabled .retreat-scroll-reveal.is-revealed{
       if(!result||result.success!=='true')throw new Error('The enquiry service did not confirm receipt.');
       enquiryForm.style.display='none';
       successPanel.classList.add('visible');
+      if(!leadEventSent){
+        leadEventSent=true;
+        var leadParams=currentSelectionParams();
+        delete leadParams.retreat_year;
+        trackRetreatEvent('generate_lead',leadParams);
+      }
     })
     .catch(function(){
       sendError.classList.add('visible');
@@ -2618,6 +2674,17 @@ html.retreat-reveal-enabled .retreat-scroll-reveal.is-revealed{
   }, { threshold: 0.08, rootMargin: '0px 0px -35px 0px' });
   targets.forEach(function(el){ observer.observe(el); });
 })();
+</script>
+
+<script>
+// Contact click events; no link text, address, phone number or message data is sent.
+document.addEventListener('click',function(event){
+  var link=event.target.closest('a[href]');
+  if(!link||typeof window.gtag!=='function')return;
+  var href=(link.getAttribute('href')||'').toLowerCase();
+  if(/^mailto:/.test(href)) window.gtag('event','email_click');
+  else if(/wa\.me\//.test(href)||/whatsapp\.com\//.test(href)) window.gtag('event','whatsapp_click');
+});
 </script>
 </body>
 </html>
